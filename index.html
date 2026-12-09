@@ -1,0 +1,2822 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TICKETON — Find Your Moment. Live Your Experience.</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#050811',
+              900: '#070B19',
+              800: '#0D1428',
+              700: '#16203E',
+              600: '#21305C',
+            },
+            purple: {
+              accent: '#7C3AED',
+              glow: '#8B5CF6',
+              soft: '#EDE9FE',
+            },
+            coral: {
+              accent: '#FF5A5F',
+              rose: '#F43F5E',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            'glow-purple': '0 10px 30px -5px rgba(124, 58, 237, 0.35)',
+            'glow-coral': '0 10px 25px -5px rgba(255, 90, 95, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    }
+    .glass-nav {
+      background: rgba(7, 11, 25, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+    }
+    .dark .glass-card {
+      background: rgba(13, 20, 40, 0.88);
+    }
+    .hero-gradient {
+      background: linear-gradient(125deg, rgba(5, 8, 17, 0.92) 0%, rgba(13, 20, 40, 0.78) 52%, rgba(124, 58, 237, 0.28) 100%);
+    }
+    .brand-gradient {
+      background: linear-gradient(135deg, #7C3AED 0%, #FF5A5F 100%);
+    }
+    .view-enter {
+      animation: viewFade 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .seat-btn {
+      transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .seat-btn:hover:not(:disabled) {
+      transform: scale(1.12);
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #printable-ticket-area, #printable-ticket-area * { visibility: visible; }
+      #printable-ticket-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #070B19 !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-900 dark:text-slate-100 antialiased selection:bg-purple-accent selection:text-white pb-20 lg:pb-0">
+
+  <!-- TOP STICKY NAVBAR -->
+  <header class="sticky top-0 z-40 glass-nav text-white border-b border-white/10 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3 gap-3">
+        <!-- TICKETON Brand Logo -->
+        <a href="#home" onclick="event.preventDefault(); navigate('home')" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-10 h-10 rounded-xl brand-gradient flex items-center justify-center shadow-glow-purple group-hover:scale-105 transition-transform">
+            <!-- Ticket + Spark SVG Logo -->
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-bold text-xl tracking-tight leading-none">
+              TICKE<span class="text-coral-accent">TON</span>
+            </div>
+            <div class="text-[9px] tracking-[0.14em] text-slate-400 uppercase mt-0.5 hidden sm:block">
+              Find Your Moment. Live Your Experience.
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-1 text-xs font-semibold">
+          <button data-route="home" onclick="navigate('home')" class="top-nav-link px-3 py-2 rounded-lg hover:bg-white/10 transition" data-i18n="nav_home">Home</button>
+          <button data-route="events" onclick="openEventsCategory('all')" class="top-nav-link px-3 py-2 rounded-lg hover:bg-white/10 transition" data-i18n="nav_events">Events</button>
+          <button data-route="concerts" onclick="openEventsCategory('Concerts')" class="top-nav-link px-3 py-2 rounded-lg hover:bg-white/10 transition" data-i18n="nav_concerts">Concerts</button>
+          <button data-route="festivals" onclick="openEventsCategory('Music Festivals')" class="top-nav-link px-3 py-2 rounded-lg hover:bg-white/10 transition" data-i18n="nav_festivals">Festivals</button>
+          <button data-route="theater" onclick="openEventsCategory('Theater')" class="top-nav-link px-3 py-2 rounded-lg hover:bg-white/10 transition" data-i18n="nav_theater">Theater</button>
+          <button data-route="sports" onclick="openEventsCategory('Sports')" class="top-nav-link px-3 py-2 rounded-lg hover:bg-white/10 transition" data-i18n="nav_sports">Sports</button>
+          <button data-route="about" onclick="navigate('about')" class="top-nav-link px-3 py-2 rounded-lg hover:bg-white/10 transition" data-i18n="nav_about">About</button>
+        </nav>
+
+        <!-- Right Controls: Language, Search, Theme, Account/Tickets -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Language Switcher (UZ / RU / EN) -->
+          <select id="lang-switch" onchange="setLanguage(this.value)" aria-label="Tilni tanlash" class="px-2 py-1.5 rounded-lg bg-navy-800 border border-white/15 text-xs font-bold text-white focus:outline-none focus:border-purple-glow cursor-pointer">
+            <option value="uz" selected>UZ</option>
+            <option value="ru">RU</option>
+            <option value="en">EN</option>
+          </select>
+
+          <!-- Search Button -->
+          <button onclick="openSearchModal()" title="Qidiruv" aria-label="Qidiruv" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-200 transition">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </button>
+
+          <!-- Dark/Light Mode Toggle -->
+          <button onclick="toggleTheme()" title="Tema" aria-label="Tema" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-200 transition hidden sm:inline-flex">
+            <svg class="w-4 h-4 hidden dark:block text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+
+          <!-- My Tickets Button -->
+          <button onclick="navigate('my-tickets')" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold transition">
+            <svg class="w-4 h-4 text-coral-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
+            <span data-i18n="nav_my_tickets">My Tickets</span>
+            <span id="nav-ticket-badge" class="px-1.5 py-0.5 rounded-full bg-coral-accent text-white text-[10px] font-extrabold">0</span>
+          </button>
+
+          <!-- Auth / Profile / Role Switcher -->
+          <div id="header-auth-slot" class="hidden sm:flex items-center gap-1.5"></div>
+
+          <!-- Mobile Hamburger -->
+          <button onclick="toggleMobileDrawer()" aria-label="Menyu" class="xl:hidden p-2 rounded-xl bg-white/10 hover:bg-white/15 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-drawer" class="hidden xl:hidden bg-navy-800 border-t border-white/10 px-4 py-5 space-y-2">
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="navigate('home'); toggleMobileDrawer()" class="p-3 rounded-xl bg-white/5 text-left text-xs font-bold">Bosh sahifa</button>
+        <button onclick="openEventsCategory('all'); toggleMobileDrawer()" class="p-3 rounded-xl bg-white/5 text-left text-xs font-bold">Barcha tadbirlar</button>
+        <button onclick="openEventsCategory('Concerts'); toggleMobileDrawer()" class="p-3 rounded-xl bg-white/5 text-left text-xs font-bold">Konsertlar</button>
+        <button onclick="openEventsCategory('Music Festivals'); toggleMobileDrawer()" class="p-3 rounded-xl bg-white/5 text-left text-xs font-bold">Festivallar</button>
+        <button onclick="openEventsCategory('Theater'); toggleMobileDrawer()" class="p-3 rounded-xl bg-white/5 text-left text-xs font-bold">Teatr & Shou</button>
+        <button onclick="openEventsCategory('Sports'); toggleMobileDrawer()" class="p-3 rounded-xl bg-white/5 text-left text-xs font-bold">Sport</button>
+      </div>
+      <div class="pt-3 border-t border-white/10 grid grid-cols-2 gap-2">
+        <button onclick="navigate('organizer'); toggleMobileDrawer()" class="p-3 rounded-xl bg-purple-accent/25 text-purple-200 text-xs font-bold">Tashkilotchi paneli</button>
+        <button onclick="navigate('admin'); toggleMobileDrawer()" class="p-3 rounded-xl bg-coral-accent/25 text-rose-200 text-xs font-bold">Admin panel</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button onclick="navigate('login'); toggleMobileDrawer()" class="p-3 rounded-xl bg-white/10 text-xs font-bold">Kirish</button>
+        <button onclick="navigate('register'); toggleMobileDrawer()" class="p-3 rounded-xl brand-gradient text-white text-xs font-bold">Ro'yxatdan o'tish</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION VIEWPORT -->
+  <main id="app-main" class="min-h-[78vh]"></main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-950 text-slate-300 border-t border-white/10 mt-20 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl brand-gradient flex items-center justify-center font-display font-bold text-white">T</div>
+            <div>
+              <div class="font-display font-bold text-lg text-white">TICKE<span class="text-coral-accent">TON</span></div>
+              <div class="text-[11px] text-purple-300 font-medium">Find Your Moment. Live Your Experience.</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            O'zbekiston bo'ylab konsertlar, festivallar, teatr tomoshalari, sport o'yinlari va biznes forumlar uchun zamonaviy elektron chiptalar marketplace platformasi.
+          </p>
+          <div class="flex items-center gap-2 text-[11px] text-slate-400">
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">UZS (so'm)</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Demo Mode</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Kategoriyalar</h4>
+          <ul class="space-y-2 text-xs">
+            <li><button onclick="openEventsCategory('Concerts')" class="hover:text-coral-accent transition">Konsertlar</button></li>
+            <li><button onclick="openEventsCategory('Music Festivals')" class="hover:text-coral-accent transition">Musiqiy festivallar</button></li>
+            <li><button onclick="openEventsCategory('Theater')" class="hover:text-coral-accent transition">Teatr va shoular</button></li>
+            <li><button onclick="openEventsCategory('Stand-up Comedy')" class="hover:text-coral-accent transition">Stand-up komediya</button></li>
+            <li><button onclick="openEventsCategory('Sports')" class="hover:text-coral-accent transition">Sport musobaqalari</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Platforma va Kabinetlar</h4>
+          <ul class="space-y-2 text-xs">
+            <li><button onclick="navigate('my-tickets')" class="hover:text-coral-accent transition">Mening chiptalarim (My Tickets)</button></li>
+            <li><button onclick="navigate('profile')" class="hover:text-coral-accent transition">Foydalanuvchi profili</button></li>
+            <li><button onclick="navigate('organizer')" class="hover:text-coral-accent transition">Tashkilotchi kabineti (Organizer)</button></li>
+            <li><button onclick="navigate('create-event')" class="hover:text-coral-accent transition">Tadbir yaratish (+ Event)</button></li>
+            <li><button onclick="navigate('admin')" class="hover:text-coral-accent transition">Admin boshqaruv paneli</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Aloqa va Ma'lumot</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Toshkent sh., Mirzo Ulug'bek tumani, Mustaqillik shoh ko'chasi, 45-uy.<br/>
+            Qo'llab-quvvatlash: <span class="text-white font-semibold">support@ticketon.uz</span><br/>
+            Tel: <span class="text-white font-semibold">+998 (71) 205-88-99</span>
+          </p>
+          <button onclick="resetTicketonDemo()" class="mt-4 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-purple-300 transition">
+            Demo ma'lumotlarni tiklash
+          </button>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+        <p>© 2026 TICKETON Marketplace. Barcha huquqlar himoyalangan.</p>
+        <p>Demo to'lovlar (Click, Payme, Uzum Bank, Bank Card) va QR-kodlar namoyish maqsadida ishlaydi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM NAVIGATION BAR -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 glass-nav text-white border-t border-white/10 px-2 py-1.5 flex items-center justify-around no-print">
+    <button onclick="navigate('home')" class="flex flex-col items-center py-1 px-2 text-[10px] font-semibold text-slate-300 hover:text-white">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span>Home</span>
+    </button>
+    <button onclick="openEventsCategory('all')" class="flex flex-col items-center py-1 px-2 text-[10px] font-semibold text-slate-300 hover:text-white">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+      <span>Events</span>
+    </button>
+    <button onclick="openSearchModal()" class="flex flex-col items-center py-1 px-2 text-[10px] font-semibold text-purple-300">
+      <div class="w-9 h-9 -mt-4 rounded-full brand-gradient text-white flex items-center justify-center shadow-glow-purple">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      </div>
+      <span>Search</span>
+    </button>
+    <button onclick="navigate('my-tickets')" class="flex flex-col items-center py-1 px-2 text-[10px] font-semibold text-slate-300 hover:text-white">
+      <svg class="w-5 h-5 mb-0.5 text-coral-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
+      <span>Tickets</span>
+    </button>
+    <button onclick="navigate('profile')" class="flex flex-col items-center py-1 px-2 text-[10px] font-semibold text-slate-300 hover:text-white">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <!-- GLOBAL SEARCH MODAL -->
+  <div id="search-modal" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm flex items-start justify-center pt-16 px-4">
+    <div class="bg-white dark:bg-navy-800 w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 dark:border-white/10 overflow-hidden view-enter">
+      <div class="p-4 border-b border-slate-200 dark:border-white/10 flex items-center gap-3">
+        <svg class="w-5 h-5 text-purple-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="global-search-input" type="text" oninput="renderGlobalSearchResults(this.value)" placeholder="Konsert, festival, teatr, shahar yoki artist nomini yozing..." class="w-full bg-transparent text-sm sm:text-base focus:outline-none" />
+        <button onclick="closeSearchModal()" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-navy-900 text-xs font-bold">ESC</button>
+      </div>
+      <div id="global-search-results" class="max-h-96 overflow-y-auto p-4 space-y-2.5 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- GENERIC ACTION MODAL (CONTACT ORGANIZER / EDIT / CONFIRM) -->
+  <div id="action-modal" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-navy-800 w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 dark:border-white/10 overflow-hidden view-enter">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-white/10 flex items-center justify-between">
+        <h3 id="action-modal-title" class="font-display font-bold text-lg">Modal</h3>
+        <button onclick="closeActionModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-900">✕</button>
+      </div>
+      <div id="action-modal-body" class="p-6"></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-box" class="fixed top-20 right-4 z-50 space-y-2 pointer-events-none max-w-sm"></div>
+
+  <!-- TICKETON APPLICATION LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. UZBEKISTAN CITIES, CATEGORIES & CURATED PHOTOGRAPHY
+    // =========================================================================
+    const UZ_CITIES = [
+      'Toshkent', 'Samarqand', 'Buxoro', 'Andijon',
+      "Farg'ona", 'Namangan', 'Nukus', 'Qarshi', 'Urganch'
+    ];
+
+    const EVENT_CATEGORIES = [
+      'Concerts',
+      'Music Festivals',
+      'Theater',
+      'Stand-up Comedy',
+      'Sports',
+      'Business Events',
+      'Education',
+      'Exhibitions',
+      'Family Events',
+      'Night Shows'
+    ];
+
+    const CATEGORY_LABELS_UZ = {
+      'Concerts': 'Konsertlar',
+      'Music Festivals': 'Musiqiy festivallar',
+      'Theater': 'Teatr',
+      'Stand-up Comedy': 'Stand-up komediya',
+      'Sports': 'Sport',
+      'Business Events': 'Biznes tadbirlar',
+      'Education': "Ta'lim",
+      'Exhibitions': "Ko'rgazmalar",
+      'Family Events': 'Oilaviy tadbirlar',
+      'Night Shows': 'Tungi shoular'
+    };
+
+    const IMG_POOL = {
+      concert1: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1200&q=80',
+      concert2: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=80',
+      concert3: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80',
+      festival1: 'https://images.unsplash.com/photo-1533174072543-7a7ac694dfd2?auto=format&fit=crop&w=1200&q=80',
+      festival2: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1200&q=80',
+      theater1: 'https://images.unsplash.com/photo-1503095396549-80c032d016cc?auto=format&fit=crop&w=1200&q=80',
+      theater2: 'https://images.unsplash.com/photo-1507924538820-ede94a04019d?auto=format&fit=crop&w=1200&q=80',
+      comedy: 'https://images.unsplash.com/photo-1585699324551-f6c309eedeca?auto=format&fit=crop&w=1200&q=80',
+      sports1: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1200&q=80',
+      sports2: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80',
+      business: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80',
+      education: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=80',
+      exhibition: 'https://images.unsplash.com/photo-1531243269054-5ebf6f34081e?auto=format&fit=crop&w=1200&q=80',
+      family: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80',
+      night: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80',
+      fallback: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80'
+    };
+
+    function handleImgError(imgEl) {
+      if (imgEl.src !== IMG_POOL.fallback) {
+        imgEl.src = IMG_POOL.fallback;
+      }
+    }
+
+    // =========================================================================
+    // 2. SEED DATA (18 REALISTIC UZBEKISTAN EVENTS) & LOCALSTORAGE ENGINE
+    // =========================================================================
+    const DB_KEY = 'ticketon_marketplace_v1';
+
+    const SEED_DATA = {
+      events: [
+        {
+          id: 'EVT-101',
+          title: 'Humo Arena Grand Symphony & Light Show',
+          category: 'Concerts',
+          city: 'Toshkent',
+          venue: 'Humo Arena Muz Saroyi',
+          address: 'Afrosiyob ko\'chasi, 12A, Toshkent',
+          date: '2026-12-26',
+          time: '19:30',
+          organizer: 'Silk Road Live Production',
+          organizerEmail: 'events@silkroadlive.uz',
+          ageRestriction: '6+',
+          rules: 'Chipta skanerlangan holda kirish amalga oshiriladi. Zal ichida foto/video chaqnag\'ich ishlatish taqiqlanadi.',
+          image: IMG_POOL.concert1,
+          gallery: [IMG_POOL.concert1, IMG_POOL.concert2, IMG_POOL.night],
+          description: 'Jonli simfonik orkestr, lazer-vizual installyatsiyalar va zamonaviy elektron musiqaning uyg\'unlashgan yil yakuni maxsus shousi.',
+          trending: true,
+          popularScore: 98,
+          recommended: true,
+          status: 'approved',
+          soldSeats: ['VIP-1-2', 'VIP-1-3', 'PRM-2-4', 'STD-4-5'],
+          prices: {
+            'Standard': 180000,
+            'Student Ticket': 120000,
+            'Early Bird': 150000,
+            'Premium': 350000,
+            'VIP': 650000
+          },
+          availableTickets: 420
+        },
+        {
+          id: 'EVT-102',
+          title: 'Registon Electronic & Ethno Sound Festival',
+          category: 'Music Festivals',
+          city: 'Samarqand',
+          venue: 'Registon Maydoni Open-Air',
+          address: 'Registon ko\'chasi, 1, Samarqand',
+          date: '2027-01-14',
+          time: '18:00',
+          organizer: 'Samarkand Sound Collective',
+          organizerEmail: 'info@samarkandsound.uz',
+          ageRestriction: '16+',
+          rules: 'Tadbir ochiq havoda o\'tkaziladi. Shaxsni tasdiqlovchi hujjat tavsiya etiladi.',
+          image: IMG_POOL.festival1,
+          gallery: [IMG_POOL.festival1, IMG_POOL.festival2],
+          description: 'Sharqona ohanglar va zamonaviy elektron musiqa ijodkorlarini bir sahnada jamlovchi ikki kunlik xalqaro musiqa festivali.',
+          trending: true,
+          popularScore: 95,
+          recommended: true,
+          status: 'approved',
+          soldSeats: ['VIP-1-1', 'PRM-1-2'],
+          prices: {
+            'Standard': 240000,
+            'Student Ticket': 160000,
+            'Early Bird': 195000,
+            'Premium': 420000,
+            'VIP': 780000
+          },
+          availableTickets: 680
+        },
+        {
+          id: 'EVT-103',
+          title: 'Alisher Navoiy Teatri: "Romeo va Julyetta" Premyerasi',
+          category: 'Theater',
+          city: 'Toshkent',
+          venue: 'Alisher Navoiy nomidagi DAVLAT AKADEMIK KATTA TEATRI',
+          address: 'Zarafshon ko\'chasi, 28, Toshkent',
+          date: '2026-12-20',
+          time: '18:30',
+          organizer: 'Navoiy Teatr Direksiyasi',
+          organizerEmail: 'boxoffice@navoiytheater.uz',
+          ageRestriction: '12+',
+          rules: 'Spektakl boshlanganidan so\'ng kechikkan tomoshabinlar antraktdan keyin kiritiladi.',
+          image: IMG_POOL.theater1,
+          gallery: [IMG_POOL.theater1, IMG_POOL.theater2],
+          description: 'Klassik dramaturgiya va zamonaviy sahna bezaklari uyg\'unligidagi unutilmas dramatik sahna asari.',
+          trending: true,
+          popularScore: 92,
+          recommended: false,
+          status: 'approved',
+          soldSeats: ['VIP-1-4', 'STD-3-2', 'STD-3-3'],
+          prices: {
+            'Standard': 110000,
+            'Student Ticket': 75000,
+            'Early Bird': 95000,
+            'Premium': 220000,
+            'VIP': 390000
+          },
+          availableTickets: 230
+        },
+        {
+          id: 'EVT-104',
+          title: 'Stand-Up Night Tashkent: Qishki Maxsus Dastur',
+          category: 'Stand-up Comedy',
+          city: 'Toshkent',
+          venue: 'Turkiston San\'at Saroyi',
+          address: 'Navoiy ko\'chasi, 2, Toshkent',
+          date: '2026-12-22',
+          time: '20:00',
+          organizer: 'Punchline UZ',
+          organizerEmail: 'hello@punchline.uz',
+          ageRestriction: '18+',
+          rules: 'Hazillar jonli auditoriya uchun mo\'ljallangan. 18 yoshgacha bo\'lganlar kiritilmaydi.',
+          image: IMG_POOL.comedy,
+          gallery: [IMG_POOL.comedy, IMG_POOL.night],
+          description: 'O\'zbekistonning eng top komik ustalari ishtirokidagi ikki soatlik uzluksiz kulgi va improvizatsiya oqshomi.',
+          trending: true,
+          popularScore: 91,
+          recommended: true,
+          status: 'approved',
+          soldSeats: ['PRM-2-1', 'PRM-2-2'],
+          prices: {
+            'Standard': 140000,
+            'Student Ticket': 95000,
+            'Early Bird': 115000,
+            'Premium': 260000,
+            'VIP': 450000
+          },
+          availableTickets: 310
+        },
+        {
+          id: 'EVT-105',
+          title: 'Tashkent Open Boxing & MMA Championship',
+          category: 'Sports',
+          city: 'Toshkent',
+          venue: 'Humo Arena',
+          address: 'Afrosiyob ko\'chasi, 12A, Toshkent',
+          date: '2027-01-18',
+          time: '17:00',
+          organizer: 'Uzbek Fight Promotions',
+          organizerEmail: 'tickets@uzfight.uz',
+          ageRestriction: '12+',
+          rules: 'Xavfsizlik tekshiruvidan o\'tish majburiy. Shisha idishlar olib kirish taqiqlanadi.',
+          image: IMG_POOL.sports1,
+          gallery: [IMG_POOL.sports1, IMG_POOL.sports2],
+          description: '12 ta vazn toifasida professional boks va aralash yakkakurashlar bo\'yicha xalqaro chempionat janglari.',
+          trending: true,
+          popularScore: 94,
+          recommended: true,
+          status: 'approved',
+          soldSeats: ['VIP-1-5', 'VIP-1-6'],
+          prices: {
+            'Standard': 200000,
+            'Student Ticket': 140000,
+            'Early Bird': 170000,
+            'Premium': 450000,
+            'VIP': 950000
+          },
+          availableTickets: 540
+        },
+        {
+          id: 'EVT-106',
+          title: 'Buxoro Qadimiy Hunarmandchilik va Jazz Fest',
+          category: 'Music Festivals',
+          city: 'Buxoro',
+          venue: 'Ark Maydoni Amfiteatri',
+          address: 'Registon ko\'chasi, Buxoro shahri',
+          date: '2027-02-05',
+          time: '17:30',
+          organizer: 'Bukhara Heritage Events',
+          organizerEmail: 'contact@bukharafest.uz',
+          ageRestriction: '0+',
+          rules: 'Oilaviy tashriflar uchun qulay muhit yaratilgan.',
+          image: IMG_POOL.festival2,
+          gallery: [IMG_POOL.festival2, IMG_POOL.concert3],
+          description: 'Tarixiy Buxoro muhitida jonli jazz konsertlari, milliy hunarmandchilik yarmarkasi va gastronomik zona.',
+          trending: false,
+          popularScore: 86,
+          recommended: true,
+          status: 'approved',
+          soldSeats: ['STD-3-1'],
+          prices: {
+            'Standard': 130000,
+            'Student Ticket': 80000,
+            'Early Bird': 100000,
+            'Premium': 250000,
+            'VIP': 480000
+          },
+          availableTickets: 490
+        },
+        {
+          id: 'EVT-107',
+          title: 'Central Asia Tech & Venture Summit 2027',
+          category: 'Business Events',
+          city: 'Toshkent',
+          venue: 'CAEx Uzbekistan Kongress Markazi',
+          address: 'Milliy Bog\' ko\'chasi, 1, Toshkent',
+          date: '2027-02-12',
+          time: '09:30',
+          organizer: 'CATS Summit Group',
+          organizerEmail: 'team@catsummit.uz',
+          ageRestriction: '16+',
+          rules: 'Ishtirokchilar uchun badge (beydj) ro\'yxatdan o\'tish stolida beriladi.',
+          image: IMG_POOL.business,
+          gallery: [IMG_POOL.business, IMG_POOL.education],
+          description: 'Sun\'iy intellekt, fintex, venchur investitsiyalar va startaplar ekotizimi bo\'yicha yirik xalqaro biznes forum.',
+          trending: false,
+          popularScore: 89,
+          recommended: true,
+          status: 'approved',
+          soldSeats: ['VIP-1-2'],
+          prices: {
+            'Standard': 350000,
+            'Student Ticket': 150000,
+            'Early Bird': 250000,
+            'Premium': 650000,
+            'VIP': 1200000
+          },
+          availableTickets: 320
+        },
+        {
+          id: 'EVT-108',
+          title: 'Farg\'ona Simfonik Kechasi & Piano Recital',
+          category: 'Concerts',
+          city: "Farg'ona",
+          venue: "Farg'ona Viloyat Musiqali Drama Teatri",
+          address: "Al-Farg'oniy ko'chasi, 19, Farg'ona",
+          date: '2026-12-28',
+          time: '19:00',
+          organizer: 'Fergana Arts Guild',
+          organizerEmail: 'arts@ferganaguild.uz',
+          ageRestriction: '6+',
+          rules: 'Konsert davomida telefonlarni ovozsiz rejimga o\'tkazish so\'raladi.',
+          image: IMG_POOL.concert2,
+          gallery: [IMG_POOL.concert2, IMG_POOL.theater1],
+          description: 'Jahon va o\'zbek mumtoz kompozitorlarining eng sara asarlari jonli fortepiano va orkestr ijrosida.',
+          trending: false,
+          popularScore: 82,
+          recommended: false,
+          status: 'approved',
+          soldSeats: [],
+          prices: {
+            'Standard': 95000,
+            'Student Ticket': 60000,
+            'Early Bird': 80000,
+            'Premium': 180000,
+            'VIP': 320000
+          },
+          availableTickets: 260
+        },
+        {
+          id: 'EVT-109',
+          title: 'Andijon Yosh Liderlar va IT Konferensiyasi',
+          category: 'Education',
+          city: 'Andijon',
+          venue: 'Andijon Yoshlar Markazi',
+          address: 'Bobur shoh ko\'chasi, 44, Andijon',
+          date: '2027-01-22',
+          time: '10:00',
+          organizer: 'Valley Innovators',
+          organizerEmail: 'hello@valleyinnovators.uz',
+          ageRestriction: '14+',
+          rules: 'Sertifikat barcha sessiyalarda qatnashgan ishtirokchilarga taqdim etiladi.',
+          image: IMG_POOL.education,
+          gallery: [IMG_POOL.education, IMG_POOL.business],
+          description: 'Dasturlash, mahsulot menejmenti va xalqaro grantlar bo\'yicha amaliy master-klasslar va panel sessiyalar.',
+          trending: false,
+          popularScore: 79,
+          recommended: false,
+          status: 'approved',
+          soldSeats: [],
+          prices: {
+            'Standard': 0,
+            'Student Ticket': 0,
+            'Early Bird': 0,
+            'Premium': 85000,
+            'VIP': 150000
+          },
+          availableTickets: 400
+        },
+        {
+          id: 'EVT-110',
+          title: 'Nukus Zamonaviy San\'at va Arxeologiya Ko\'rgazmasi',
+          category: 'Exhibitions',
+          city: 'Nukus',
+          venue: 'Qoraqalpog\'iston San\'at Markazi',
+          address: 'Istiqlol ko\'chasi, 15, Nukus',
+          date: '2027-01-10',
+          time: '11:00',
+          organizer: 'Aral Art Foundation',
+          organizerEmail: 'curator@aralart.uz',
+          ageRestriction: '0+',
+          rules: 'Eksponatlarga qo\'l tekkizish mumkin emas.',
+          image: IMG_POOL.exhibition,
+          gallery: [IMG_POOL.exhibition, IMG_POOL.theater2],
+          description: 'Vizual san\'at, installyatsiyalar va madaniy merosni asrashga bag\'ishlangan maxsus ko\'rgazma.',
+          trending: false,
+          popularScore: 77,
+          recommended: true,
+          status: 'approved',
+          soldSeats: [],
+          prices: {
+            'Standard': 50000,
+            'Student Ticket': 25000,
+            'Early Bird': 40000,
+            'Premium': 90000,
+            'VIP': 160000
+          },
+          availableTickets: 350
+        },
+        {
+          id: 'EVT-111',
+          title: 'Namangan Oilaviy Sehrli Sirk va Illyuziya Shousi',
+          category: 'Family Events',
+          city: 'Namangan',
+          venue: 'Namangan Madaniyat Saroyi',
+          address: 'Uychi ko\'chasi, 8, Namangan',
+          date: '2026-12-27',
+          time: '15:00',
+          organizer: 'Magic Stage UZ',
+          organizerEmail: 'info@magicstage.uz',
+          ageRestriction: '3+',
+          rules: '3 yoshgacha bo\'lgan bolalar ota-onasi hamrohligida bepul kirishi mumkin.',
+          image: IMG_POOL.family,
+          gallery: [IMG_POOL.family, IMG_POOL.theater1],
+          description: 'Butun oila uchun mo\'ljallangan akrobatika, fokuslar va interaktiv sahna o\'yinlari.',
+          trending: false,
+          popularScore: 84,
+          recommended: true,
+          status: 'approved',
+          soldSeats: ['STD-4-1', 'STD-4-2'],
+          prices: {
+            'Standard': 85000,
+            'Student Ticket': 65000,
+            'Early Bird': 75000,
+            'Premium': 150000,
+            'VIP': 270000
+          },
+          availableTickets: 380
+        },
+        {
+          id: 'EVT-112',
+          title: 'Qarshi Futbol Derby: Super Kubok Matchi',
+          category: 'Sports',
+          city: 'Qarshi',
+          venue: 'Markaziy Stadion',
+          address: 'Islom Karimov ko\'chasi, 55, Qarshi',
+          date: '2027-02-19',
+          time: '16:00',
+          organizer: 'UzSport Live',
+          organizerEmail: 'tickets@uzsportlive.uz',
+          ageRestriction: '0+',
+          rules: 'Stadionga pirotexnika vositalarini olib kirish qat\'iyan man etiladi.',
+          image: IMG_POOL.sports2,
+          gallery: [IMG_POOL.sports2, IMG_POOL.sports1],
+          description: 'Muxlislar kutgan keskin futbol uchrashuvi, fan-zona va o\'yin oldi shou dasturi.',
+          trending: true,
+          popularScore: 90,
+          recommended: false,
+          status: 'approved',
+          soldSeats: [],
+          prices: {
+            'Standard': 75000,
+            'Student Ticket': 50000,
+            'Early Bird': 65000,
+            'Premium': 160000,
+            'VIP': 320000
+          },
+          availableTickets: 850
+        },
+        {
+          id: 'EVT-113',
+          title: 'Urganch Xorazm Maqom va Zamonaviy Pop Oqshomi',
+          category: 'Concerts',
+          city: 'Urganch',
+          venue: 'Urganch Yoshlar Olimpik Shohsupasi',
+          address: 'Al-Xorazmiy ko\'chasi, 30, Urganch',
+          date: '2027-01-29',
+          time: '19:00',
+          organizer: 'Khorezm Media Group',
+          organizerEmail: 'events@khorezmmedia.uz',
+          ageRestriction: '6+',
+          rules: 'Konsert davomida tashkilotchilar ko\'rsatmalariga rioya qiling.',
+          image: IMG_POOL.concert3,
+          gallery: [IMG_POOL.concert3, IMG_POOL.concert1],
+          description: 'Xorazm san\'atkorlari va zamonaviy estrada yulduzlari ishtirokidagi yorqin gala-konsert.',
+          trending: false,
+          popularScore: 81,
+          recommended: false,
+          status: 'approved',
+          soldSeats: [],
+          prices: {
+            'Standard': 120000,
+            'Student Ticket': 85000,
+            'Early Bird': 100000,
+            'Premium': 230000,
+            'VIP': 410000
+          },
+          availableTickets: 460
+        },
+        {
+          id: 'EVT-114',
+          title: 'Midnight Synth & Rooftop Night Show Tashkent',
+          category: 'Night Shows',
+          city: 'Toshkent',
+          venue: 'SkyLounge Tashkent',
+          address: 'Amir Temur shoh ko\'chasi, 107B, Toshkent',
+          date: '2026-12-31',
+          time: '22:30',
+          organizer: 'Nocturne Club UZ',
+          organizerEmail: 'vip@nocturne.uz',
+          ageRestriction: '21+',
+          rules: 'Face-control va dress-code amal qiladi. 21 yoshdan oshgan mehmonlar uchun.',
+          image: IMG_POOL.night,
+          gallery: [IMG_POOL.night, IMG_POOL.concert1],
+          description: 'Yangi yil kechasini shahar panoramasi qarshisida DJ-setlar va yorug\'lik shousi bilan kutib oling.',
+          trending: true,
+          popularScore: 93,
+          recommended: true,
+          status: 'approved',
+          soldSeats: ['VIP-1-1'],
+          prices: {
+            'Standard': 290000,
+            'Student Ticket': 220000,
+            'Early Bird': 250000,
+            'Premium': 520000,
+            'VIP': 900000
+          },
+          availableTickets: 185
+        },
+        {
+          id: 'EVT-115',
+          title: 'Samarqand Dramatik Teatri: "Mirzo Ulug\'bek"',
+          category: 'Theater',
+          city: 'Samarqand',
+          venue: 'Samarqand Viloyat Drama Teatri',
+          address: 'Universitet xiyoboni, 14, Samarqand',
+          date: '2027-01-16',
+          time: '18:00',
+          organizer: 'Registon Drama Studio',
+          organizerEmail: 'info@regisondrama.uz',
+          ageRestriction: '10+',
+          rules: 'Spektakl boshlanishidan 20 daqiqa oldin kelish tavsiya etiladi.',
+          image: IMG_POOL.theater2,
+          gallery: [IMG_POOL.theater2, IMG_POOL.theater1],
+          description: 'Buyuk astronom va davlat arbobi hayotiga bag\'ishlangan chuqur psixologik tarixiy drama.',
+          trending: false,
+          popularScore: 85,
+          recommended: false,
+          status: 'approved',
+          soldSeats: [],
+          prices: {
+            'Standard': 90000,
+            'Student Ticket': 55000,
+            'Early Bird': 75000,
+            'Premium': 170000,
+            'VIP': 300000
+          },
+          availableTickets: 290
+        },
+        {
+          id: 'EVT-116',
+          title: 'Buxoro Raqamli Marketing va E-Commerce Forum',
+          category: 'Business Events',
+          city: 'Buxoro',
+          venue: 'Buxoro IT Park Konferensiya Zali',
+          address: 'Mustaqillik ko\'chasi, 22, Buxoro',
+          date: '2027-02-08',
+          time: '10:00',
+          organizer: 'Silk Digital Academy',
+          organizerEmail: 'forum@silkdigital.uz',
+          ageRestriction: '16+',
+          rules: 'Amaliy keyslar va networking sessiyalari rejalashtirilgan.',
+          image: IMG_POOL.business,
+          gallery: [IMG_POOL.business, IMG_POOL.exhibition],
+          description: 'Onlayn savdo, brending va raqamli reklama bo\'yicha amaliyotchi spikerlar ishtirokidagi biznes anjuman.',
+          trending: false,
+          popularScore: 76,
+          recommended: false,
+          status: 'approved',
+          soldSeats: [],
+          prices: {
+            'Standard': 160000,
+            'Student Ticket': 90000,
+            'Early Bird': 130000,
+            'Premium': 290000,
+            'VIP': 500000
+          },
+          availableTickets: 210
+        },
+        {
+          id: 'EVT-117',
+          title: 'Tashkent Digital Art & Immersive Gallery',
+          category: 'Exhibitions',
+          city: 'Toshkent',
+          venue: 'Tashkent City Art Space',
+          address: 'BeshYog\'och ko\'chasi, 1, Toshkent',
+          date: '2026-12-29',
+          time: '12:00',
+          organizer: 'FutureCanvas UZ',
+          organizerEmail: 'hello@futurecanvas.uz',
+          ageRestriction: '0+',
+          rules: '360 gradusli proyeksiya zallari mavjud.',
+          image: IMG_POOL.exhibition,
+          gallery: [IMG_POOL.exhibition, IMG_POOL.night],
+          description: 'Generativ san\'at, 3D proyeksiyalar va interaktiv raqamli installyatsiyalar ko\'rgazmasi.',
+          trending: false,
+          popularScore: 87,
+          recommended: true,
+          status: 'approved',
+          soldSeats: [],
+          prices: {
+            'Standard': 115000,
+            'Student Ticket': 75000,
+            'Early Bird': 95000,
+            'Premium': 210000,
+            'VIP': 360000
+          },
+          availableTickets: 375
+        },
+        {
+          id: 'EVT-118',
+          title: 'Stand-Up Tour: Samarqand & Buxoro Maxsus',
+          category: 'Stand-up Comedy',
+          city: 'Samarqand',
+          venue: 'Samarqand Konsert Zali',
+          address: 'Gagarin ko\'chasi, 18, Samarqand',
+          date: '2027-01-25',
+          time: '19:30',
+          organizer: 'Punchline UZ',
+          organizerEmail: 'hello@punchline.uz',
+          ageRestriction: '18+',
+          rules: '18 yoshdan katta tomoshabinlar uchun.',
+          image: IMG_POOL.comedy,
+          gallery: [IMG_POOL.comedy, IMG_POOL.concert2],
+          description: 'Sevimli stand-up rezidentlarining yangi hazillari va hayotiy hikoyalari.',
+          trending: false,
+          popularScore: 83,
+          recommended: false,
+          status: 'approved',
+          soldSeats: [],
+          prices: {
+            'Standard': 125000,
+            'Student Ticket': 85000,
+            'Early Bird': 105000,
+            'Premium': 240000,
+            'VIP': 400000
+          },
+          availableTickets: 340
+        }
+      ],
+      orders: [
+        {
+          orderId: 'ORD-2026-8841',
+          eventId: 'EVT-101',
+          eventTitle: 'Humo Arena Grand Symphony & Light Show',
+          eventDate: '2026-12-26',
+          eventTime: '19:30',
+          eventVenue: 'Humo Arena Muz Saroyi, Toshkent',
+          eventImage: IMG_POOL.concert1,
+          customerName: 'Javohirbek Karimov',
+          customerEmail: 'javohir.demo@ticketon.uz',
+          customerPhone: '+998 90 123 45 67',
+          paymentMethod: 'Click (Demo)',
+          promoApplied: 'TICKETON10',
+          discountAmount: 65000,
+          serviceFee: 29250,
+          totalAmount: 614250,
+          createdAt: '2026-12-08',
+          tickets: [
+            {
+              ticketId: 'TKT-9001-VIP12',
+              type: 'VIP',
+              seat: 'VIP-1-2',
+              price: 650000
+            }
+          ]
+        }
+      ],
+      users: [
+        { id: 'USR-01', name: 'Javohirbek Karimov', email: 'javohir.demo@ticketon.uz', phone: '+998 90 123 45 67', role: 'user', city: 'Toshkent', status: 'active' },
+        { id: 'USR-02', name: 'Madina Rasulova', email: 'madina.org@ticketon.uz', phone: '+998 93 555 22 11', role: 'organizer', city: 'Samarqand', status: 'active' },
+        { id: 'USR-03', name: 'Platforma Admini (Demo)', email: 'admin@ticketon.uz', phone: '+998 71 205 88 99', role: 'admin', city: 'Toshkent', status: 'active' }
+      ],
+      favorites: ['EVT-101', 'EVT-102'],
+      recentViews: ['EVT-101', 'EVT-103'],
+      currentUser: {
+        id: 'USR-01',
+        name: 'Javohirbek Karimov',
+        email: 'javohir.demo@ticketon.uz',
+        phone: '+998 90 123 45 67',
+        city: 'Toshkent',
+        loggedIn: true
+      },
+      notifications: [
+        { id: 'N-1', text: "Humo Arena Grand Symphony chiptalari faol sotuvda!", time: '2 soat oldin', unread: true },
+        { id: 'N-2', text: "TICKETON10 promo-kodi 10% chegirma beradi (Demo).", time: 'Kecha', unread: false }
+      ],
+      settings: {
+        serviceFeePercent: 5,
+        promoCodes: {
+          'TICKETON10': 10,
+          'TASHKENT20': 20
+        },
+        demoModeBanner: true
+      }
+    };
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (!raw) {
+          const cloned = JSON.parse(JSON.stringify(SEED_DATA));
+          localStorage.setItem(DB_KEY, JSON.stringify(cloned));
+          return cloned;
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(SEED_DATA));
+      }
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(DB_KEY, JSON.stringify(STORE));
+        updateHeaderBadge();
+      } catch (e) {
+        showToast("Ma'lumotlarni saqlashda xatolik", 'error');
+      }
+    }
+
+    let STORE = loadStore();
+
+    function resetTicketonDemo() {
+      STORE = JSON.parse(JSON.stringify(SEED_DATA));
+      saveStore();
+      showToast("TICKETON demo ma'lumotlari qayta tiklandi!", 'success');
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 3. MULTI-LANGUAGE (UZ / RU / EN) & FORMATTING HELPERS
+    // =========================================================================
+    const I18N = {
+      uz: {
+        nav_home: 'Bosh sahifa',
+        nav_events: 'Tadbirlar',
+        nav_concerts: 'Konsertlar',
+        nav_festivals: 'Festivallar',
+        nav_theater: 'Teatr',
+        nav_sports: 'Sport',
+        nav_about: 'Biz haqimizda',
+        nav_my_tickets: 'Chiptalarim',
+        hero_title: 'DISCOVER YOUR NEXT EXPERIENCE',
+        hero_sub: "O'zbekiston bo'ylab unutilmas konsertlar, festivallar, teatr premyeralari va sport arenalariga elektron chiptalarni bir necha soniyada xarid qiling.",
+        hero_cta: 'Tadbirlarni ko\'rish'
+      },
+      ru: {
+        nav_home: 'Главная',
+        nav_events: 'События',
+        nav_concerts: 'Концерты',
+        nav_festivals: 'Фестивали',
+        nav_theater: 'Театр',
+        nav_sports: 'Спорт',
+        nav_about: 'О нас',
+        nav_my_tickets: 'Мои билеты',
+        hero_title: 'DISCOVER YOUR NEXT EXPERIENCE',
+        hero_sub: 'Покупайте электронные билеты на концерты, фестивали, театральные премьеры и спортивные события по всему Узбекистану.',
+        hero_cta: 'Смотреть события'
+      },
+      en: {
+        nav_home: 'Home',
+        nav_events: 'Events',
+        nav_concerts: 'Concerts',
+        nav_festivals: 'Festivals',
+        nav_theater: 'Theater',
+        nav_sports: 'Sports',
+        nav_about: 'About',
+        nav_my_tickets: 'My Tickets',
+        hero_title: 'DISCOVER YOUR NEXT EXPERIENCE',
+        hero_sub: 'Book electronic tickets for concerts, festivals, theater premieres, and live sports across Uzbekistan in seconds.',
+        hero_cta: 'Explore Events'
+      }
+    };
+
+    let currentLang = 'uz';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const dict = I18N[lang] || I18N.uz;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      renderCurrentView();
+      showToast(`Til o'zgartirildi: ${lang.toUpperCase()}`, 'info');
+    }
+
+    function formatUZS(amount) {
+      const num = Number(amount || 0);
+      if (num === 0) return 'Bepul';
+      return num.toLocaleString('uz-UZ').replace(/,/g, ' ') + " so'm";
+    }
+
+    function formatDateUz(dateStr) {
+      const months = ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyun', 'Iyul', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek'];
+      const parts = (dateStr || '').split('-');
+      if (parts.length !== 3) return dateStr;
+      return `${Number(parts[2])} ${months[Number(parts[1]) - 1]}, ${parts[0]}`;
+    }
+
+    function getMinPrice(ev) {
+      const vals = Object.values(ev.prices || {}).map(Number).filter(n => !isNaN(n));
+      return vals.length ? Math.min(...vals) : 100000;
+    }
+
+    // =========================================================================
+    // 4. APPLICATION STATE & ROUTER
+    // =========================================================================
+    const APP_STATE = {
+      view: 'home',
+      param: null,
+      filters: {
+        search: '',
+        category: 'all',
+        city: 'all',
+        date: '',
+        priceType: 'all', // 'all' | 'free' | 'paid'
+        maxPrice: 1500000,
+        onlyTrending: false,
+        onlyUpcoming: false,
+        sort: 'popular',
+        page: 1,
+        perPage: 6
+      },
+      booking: {
+        eventId: 'EVT-101',
+        ticketType: 'Standard',
+        quantity: 1,
+        selectedSeats: [],
+        promoCode: '',
+        discountPercent: 0,
+        paymentMethod: 'Click (Demo)'
+      },
+      lastOrderId: null,
+      profileTab: 'tickets',
+      adminTab: 'events'
+    };
+
+    function navigate(view, param = null) {
+      APP_STATE.view = view;
+      APP_STATE.param = param;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderCurrentView();
+      updateHeaderBadge();
+    }
+
+    function openEventsCategory(cat) {
+      APP_STATE.filters.category = cat;
+      APP_STATE.filters.page = 1;
+      navigate('events');
+    }
+
+    function updateHeaderBadge() {
+      const totalTickets = STORE.orders.reduce((sum, ord) => sum + (ord.tickets ? ord.tickets.length : 0), 0);
+      const badge = document.getElementById('nav-ticket-badge');
+      if (badge) badge.textContent = totalTickets;
+
+      const authSlot = document.getElementById('header-auth-slot');
+      if (authSlot) {
+        if (STORE.currentUser && STORE.currentUser.loggedIn) {
+          authSlot.innerHTML = `
+            <button onclick="navigate('organizer')" class="px-2.5 py-2 rounded-xl bg-purple-accent/20 hover:bg-purple-accent/30 text-purple-200 text-xs font-bold transition">Organizer</button>
+            <button onclick="navigate('admin')" class="px-2.5 py-2 rounded-xl bg-coral-accent/20 hover:bg-coral-accent/30 text-rose-200 text-xs font-bold transition">Admin</button>
+            <button onclick="navigate('profile')" class="px-3 py-2 rounded-xl brand-gradient text-white text-xs font-bold shadow-sm hover:opacity-95 transition">
+              ${STORE.currentUser.name.split(' ')[0]}
+            </button>
+          `;
+        } else {
+          authSlot.innerHTML = `
+            <button onclick="navigate('login')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold transition">Login</button>
+            <button onclick="navigate('register')" class="px-3 py-2 rounded-xl brand-gradient text-white text-xs font-bold transition">Register</button>
+          `;
+        }
+      }
+    }
+
+    function renderCurrentView() {
+      const main = document.getElementById('app-main');
+      const approvedEvents = STORE.events.filter(e => e.status === 'approved');
+
+      switch (APP_STATE.view) {
+        case 'home':
+          main.innerHTML = renderHomeView(approvedEvents);
+          break;
+        case 'events':
+          main.innerHTML = renderEventsCatalogView(approvedEvents);
+          break;
+        case 'event-details':
+          main.innerHTML = renderEventDetailsView(APP_STATE.param);
+          break;
+        case 'checkout':
+          main.innerHTML = renderCheckoutView(APP_STATE.param || APP_STATE.booking.eventId);
+          renderSeatMap();
+          break;
+        case 'confirmation':
+          main.innerHTML = renderConfirmationView(APP_STATE.param || APP_STATE.lastOrderId);
+          renderAllOrderQRCodes();
+          break;
+        case 'my-tickets':
+          main.innerHTML = renderMyTicketsView();
+          renderAllOrderQRCodes();
+          break;
+        case 'login':
+          main.innerHTML = renderLoginView();
+          break;
+        case 'register':
+          main.innerHTML = renderRegisterView();
+          break;
+        case 'profile':
+          main.innerHTML = renderProfileView();
+          renderAllOrderQRCodes();
+          break;
+        case 'organizer':
+          main.innerHTML = renderOrganizerView();
+          break;
+        case 'create-event':
+          main.innerHTML = renderCreateEventView(APP_STATE.param);
+          break;
+        case 'admin':
+          main.innerHTML = renderAdminView();
+          break;
+        case 'about':
+          main.innerHTML = renderAboutView();
+          break;
+        default:
+          main.innerHTML = renderHomeView(approvedEvents);
+      }
+      updateHeaderBadge();
+    }
+
+    // =========================================================================
+    // 5. REUSABLE EVENT CARD COMPONENT
+    // =========================================================================
+    function renderEventCard(ev) {
+      const isFav = STORE.favorites.includes(ev.id);
+      const minPrice = getMinPrice(ev);
+
+      return `
+        <div class="group bg-white dark:bg-navy-800 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-white/10 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <!-- Cover Image & Badges -->
+            <div class="relative h-48 overflow-hidden bg-navy-950">
+              <img src="${ev.image}" onerror="handleImgError(this)" loading="lazy" alt="${ev.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent"></div>
+
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-navy-900/85 backdrop-blur-md text-white text-[11px] font-bold border border-white/10">
+                ${CATEGORY_LABELS_UZ[ev.category] || ev.category}
+              </span>
+
+              <button onclick="event.stopPropagation(); toggleFavorite('${ev.id}')" title="Sevimlilarga qo'shish" aria-label="Sevimli" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-navy-900/75 hover:bg-coral-accent text-white flex items-center justify-center backdrop-blur-md transition">
+                <svg class="w-4 h-4 ${isFav ? 'fill-coral-accent text-coral-accent' : 'fill-none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+              </button>
+
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-xs">
+                <span class="font-semibold flex items-center gap-1">
+                  <span>📍</span> ${ev.city}
+                </span>
+                <span class="px-2 py-0.5 rounded bg-purple-accent/90 font-bold text-[10px]">
+                  ${ev.availableTickets} chipta
+                </span>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4">
+              <div class="text-[11px] font-bold text-coral-accent uppercase tracking-wide">
+                ${formatDateUz(ev.date)} • ${ev.time}
+              </div>
+              <h3 onclick="navigate('event-details', '${ev.id}')" class="cursor-pointer font-display font-bold text-base text-slate-900 dark:text-white group-hover:text-purple-accent dark:group-hover:text-purple-glow transition mt-1 line-clamp-1">
+                ${ev.title}
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">
+                ${ev.venue}
+              </p>
+            </div>
+          </div>
+
+          <!-- Footer Price & CTA -->
+          <div class="px-4 pb-4 pt-2 border-t border-slate-100 dark:border-white/5 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] text-slate-400 uppercase font-semibold">Boshlang'ich narx</div>
+              <div class="font-display font-bold text-sm text-slate-900 dark:text-white">${formatUZS(minPrice)}</div>
+            </div>
+            <button onclick="navigate('event-details', '${ev.id}')" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-purple-accent dark:bg-purple-accent dark:hover:bg-purple-glow text-white text-xs font-bold transition">
+              View Details
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEventSectionRow(title, subtitle, eventsList, categoryFilter = null) {
+      if (!eventsList.length) return '';
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="flex items-end justify-between mb-6 gap-4">
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">${title}</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">${subtitle}</p>
+            </div>
+            <button onclick="${categoryFilter ? `openEventsCategory('${categoryFilter}')` : `navigate('events')`}" class="text-xs sm:text-sm font-bold text-purple-accent dark:text-purple-glow hover:underline shrink-0">
+              Barchasini ko'rish →
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            ${eventsList.slice(0, 4).map(renderEventCard).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 6. VIEW RENDERERS
+    // =========================================================================
+
+    // --- 6.1 HOME VIEW ---
+    function renderHomeView(events) {
+      const dict = I18N[currentLang] || I18N.uz;
+      const trending = events.filter(e => e.trending);
+      const nearYou = events.filter(e => e.city === 'Toshkent');
+      const concerts = events.filter(e => e.category === 'Concerts');
+      const festivals = events.filter(e => e.category === 'Music Festivals');
+      const theaterShows = events.filter(e => e.category === 'Theater' || e.category === 'Stand-up Comedy');
+      const sports = events.filter(e => e.category === 'Sports');
+      const recommended = events.filter(e => e.recommended);
+      const recent = [...events].reverse();
+
+      return `
+        <div class="view-enter">
+          <!-- HERO BANNER WITH MULTI-FILTER BAR -->
+          <section class="relative min-h-[82vh] flex items-center bg-navy-950 overflow-hidden">
+            <img src="${IMG_POOL.concert1}" onerror="handleImgError(this)" alt="TICKETON Live Event" class="absolute inset-0 w-full h-full object-cover opacity-75" />
+            <div class="hero-gradient absolute inset-0"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+              <div class="max-w-3xl space-y-5 text-white">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-bold text-purple-200">
+                  <span class="w-2 h-2 rounded-full bg-coral-accent animate-ping"></span>
+                  TICKETON • O'zbekiston Elektron Chiptalar Marketplace
+                </div>
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.06]">
+                  ${dict.hero_title}
+                </h1>
+                <p class="text-sm sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
+                  ${dict.hero_sub}
+                </p>
+                <div class="pt-1">
+                  <button onclick="openEventsCategory('all')" class="px-6 py-3.5 rounded-xl brand-gradient text-white font-bold text-sm shadow-glow-purple hover:scale-[1.02] transition">
+                    ${dict.hero_cta} →
+                  </button>
+                </div>
+              </div>
+
+              <!-- HERO SEARCH & FILTER BOX -->
+              <form onsubmit="handleHeroSearch(event)" class="mt-10 glass-card text-slate-900 dark:text-white p-4 rounded-2xl shadow-2xl border border-white/20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+                <div class="lg:col-span-4">
+                  <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Search Events</label>
+                  <input id="hero-q" type="text" placeholder="Konsert, teatr, artist..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-xs sm:text-sm focus:outline-none focus:border-purple-accent" />
+                </div>
+                <div class="lg:col-span-2">
+                  <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Shahar</label>
+                  <select id="hero-city" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-xs sm:text-sm font-semibold">
+                    <option value="all">Barcha shaharlar</option>
+                    ${UZ_CITIES.map(c => `<option value="${c}">${c}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="lg:col-span-2">
+                  <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Sana</label>
+                  <input id="hero-date" type="date" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-xs sm:text-sm" />
+                </div>
+                <div class="lg:col-span-2">
+                  <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Kategoriya</label>
+                  <select id="hero-cat" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-xs sm:text-sm font-semibold">
+                    <option value="all">Barchasi</option>
+                    ${EVENT_CATEGORIES.map(cat => `<option value="${cat}">${CATEGORY_LABELS_UZ[cat] || cat}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="lg:col-span-2 flex items-end">
+                  <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-purple-accent dark:bg-coral-accent dark:hover:bg-coral-rose text-white font-bold text-xs sm:text-sm transition">
+                    Qidirish
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- CATEGORY QUICK PILLS -->
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+            <div class="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
+              <button onclick="openEventsCategory('all')" class="px-4 py-2 rounded-full bg-navy-900 text-white dark:bg-purple-accent text-xs font-bold shrink-0">Barcha tadbirlar (${events.length})</button>
+              ${EVENT_CATEGORIES.map(cat => `
+                <button onclick="openEventsCategory('${cat}')" class="px-4 py-2 rounded-full bg-white dark:bg-navy-800 border border-slate-200 dark:border-white/10 hover:border-purple-accent text-xs font-semibold shrink-0 transition">
+                  ${CATEGORY_LABELS_UZ[cat] || cat}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- CURATED EVENT COLLECTIONS -->
+          ${renderEventSectionRow('Trending Events', "Hozirda eng ko'p muhokama qilinayotgan va chiptalari tez sotilayotgan tadbirlar", trending)}
+          ${renderEventSectionRow('Popular Near You (Toshkent)', "Toshkent shahridagi eng mashhur konsert, shou va arenalar", nearYou)}
+          ${renderEventSectionRow('Upcoming Concerts', "Jonli ijro, simfonik kechalar va yulduzli konsertlar", concerts, 'Concerts')}
+          ${renderEventSectionRow('Best Festivals', "Ochiq havodagi musiqiy festivallar va madaniy sayllar", festivals, 'Music Festivals')}
+          ${renderEventSectionRow('Theater & Shows', "Dramatik spektakllar, sahna asarlari va stand-up chiqishlar", theaterShows, 'Theater')}
+          ${renderEventSectionRow('Sports Events', "Chempionatlar, futbol va yakkakurash musobaqalari", sports, 'Sports')}
+          ${renderEventSectionRow('Recommended For You', "Sizning qiziqishlaringizga mos saralangan tadbirlar", recommended)}
+          ${renderEventSectionRow('Recently Added Events', "Platformaga yaqinda qo'shilgan eng yangi tadbirlar", recent)}
+        </div>
+      `;
+    }
+
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      APP_STATE.filters.search = document.getElementById('hero-q').value.trim();
+      APP_STATE.filters.city = document.getElementById('hero-city').value;
+      APP_STATE.filters.date = document.getElementById('hero-date').value;
+      APP_STATE.filters.category = document.getElementById('hero-cat').value;
+      APP_STATE.filters.page = 1;
+      navigate('events');
+    }
+
+    // --- 6.2 EVENTS CATALOG WITH REAL FILTERS, SORT & PAGINATION ---
+    function getFilteredAndSortedEvents(baseEvents) {
+      const f = APP_STATE.filters;
+      const todayStr = '2026-12-09';
+
+      let list = baseEvents.filter(ev => {
+        const q = f.search.toLowerCase();
+        const matchSearch = !q ||
+          ev.title.toLowerCase().includes(q) ||
+          ev.venue.toLowerCase().includes(q) ||
+          ev.city.toLowerCase().includes(q) ||
+          ev.description.toLowerCase().includes(q);
+
+        const matchCat = f.category === 'all' || ev.category === f.category;
+        const matchCity = f.city === 'all' || ev.city === f.city;
+        const matchDate = !f.date || ev.date >= f.date;
+        const minP = getMinPrice(ev);
+        const matchPriceType = f.priceType === 'all' ||
+          (f.priceType === 'free' && minP === 0) ||
+          (f.priceType === 'paid' && minP > 0);
+        const matchMaxPrice = minP <= Number(f.maxPrice || 1500000);
+        const matchTrending = !f.onlyTrending || Boolean(ev.trending);
+        const matchUpcoming = !f.onlyUpcoming || ev.date >= todayStr;
+
+        return matchSearch && matchCat && matchCity && matchDate && matchPriceType && matchMaxPrice && matchTrending && matchUpcoming;
+      });
+
+      if (f.sort === 'popular') list.sort((a, b) => (b.popularScore || 0) - (a.popularScore || 0));
+      if (f.sort === 'newest') list.sort((a, b) => b.id.localeCompare(a.id));
+      if (f.sort === 'cheapest') list.sort((a, b) => getMinPrice(a) - getMinPrice(b));
+      if (f.sort === 'date_soonest') list.sort((a, b) => a.date.localeCompare(b.date));
+
+      return list;
+    }
+
+    function renderEventsCatalogView(approvedEvents) {
+      const f = APP_STATE.filters;
+      const filtered = getFilteredAndSortedEvents(approvedEvents);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / f.perPage));
+      if (f.page > totalPages) f.page = totalPages;
+      const startIdx = (f.page - 1) * f.perPage;
+      const pageItems = filtered.slice(startIdx, startIdx + f.perPage);
+
+      return `
+        <div class="view-enter">
+          <div class="bg-navy-900 text-white py-12 border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-xs font-bold uppercase tracking-widest text-purple-300">TICKETON Katalog</div>
+              <h1 class="font-display text-3xl sm:text-5xl font-bold mt-2">
+                ${f.category === 'all' ? 'Barcha Tadbirlar' : (CATEGORY_LABELS_UZ[f.category] || f.category)}
+              </h1>
+              <p class="text-slate-400 text-sm mt-2">${filtered.length} ta mos tadbir topildi</p>
+            </div>
+          </div>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- SIDEBAR FILTERS (4 cols) -->
+            <aside class="lg:col-span-4 space-y-5 bg-white dark:bg-navy-800 p-6 rounded-2xl border border-slate-200 dark:border-white/10 h-fit shadow-sm">
+              <div class="flex items-center justify-between">
+                <h2 class="font-display font-bold text-lg">Filtrlar</h2>
+                <button onclick="resetCatalogFilters()" class="text-xs font-bold text-coral-accent hover:underline">Tozalash</button>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">Qidiruv</label>
+                <input type="text" value="${f.search}" oninput="setFilter('search', this.value)" placeholder="Tadbir yoki zal nomi..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-xs sm:text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">Kategoriya</label>
+                <select onchange="setFilter('category', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-xs sm:text-sm font-semibold">
+                  <option value="all" ${f.category === 'all' ? 'selected' : ''}>Barcha kategoriyalar</option>
+                  ${EVENT_CATEGORIES.map(c => `<option value="${c}" ${f.category === c ? 'selected' : ''}>${CATEGORY_LABELS_UZ[c] || c}</option>`).join('')}
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">Shahar (O'zbekiston)</label>
+                <select onchange="setFilter('city', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-xs sm:text-sm font-semibold">
+                  <option value="all" ${f.city === 'all' ? 'selected' : ''}>Barcha shaharlar</option>
+                  ${UZ_CITIES.map(c => `<option value="${c}" ${f.city === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">Sana (undan keyin)</label>
+                <input type="date" value="${f.date}" onchange="setFilter('date', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-xs sm:text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">Narx turi</label>
+                <div class="grid grid-cols-3 gap-2">
+                  <button onclick="setFilter('priceType', 'all')" class="py-2 rounded-xl text-xs font-bold border ${f.priceType === 'all' ? 'bg-purple-accent text-white border-purple-accent' : 'border-slate-200 dark:border-white/10'}">Barchasi</button>
+                  <button onclick="setFilter('priceType', 'free')" class="py-2 rounded-xl text-xs font-bold border ${f.priceType === 'free' ? 'bg-purple-accent text-white border-purple-accent' : 'border-slate-200 dark:border-white/10'}">Bepul</button>
+                  <button onclick="setFilter('priceType', 'paid')" class="py-2 rounded-xl text-xs font-bold border ${f.priceType === 'paid' ? 'bg-purple-accent text-white border-purple-accent' : 'border-slate-200 dark:border-white/10'}">Pullik</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Maksimal narx</span>
+                  <span class="text-purple-accent dark:text-purple-glow">${formatUZS(f.maxPrice)}</span>
+                </div>
+                <input type="range" min="0" max="1500000" step="50000" value="${f.maxPrice}" oninput="setFilter('maxPrice', Number(this.value))" class="w-full accent-purple-600" />
+              </div>
+
+              <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-white/10 text-xs font-semibold">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" ${f.onlyTrending ? 'checked' : ''} onchange="setFilter('onlyTrending', this.checked)" class="rounded accent-purple-600" />
+                  <span>Faqat Trending tadbirlar</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" ${f.onlyUpcoming ? 'checked' : ''} onchange="setFilter('onlyUpcoming', this.checked)" class="rounded accent-purple-600" />
+                  <span>Faqat yaqinlashayotgan (Upcoming)</span>
+                </label>
+              </div>
+            </aside>
+
+            <!-- CATALOG RESULTS & SORT (8 cols) -->
+            <div class="lg:col-span-8 space-y-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-navy-800 p-4 rounded-2xl border border-slate-200 dark:border-white/10">
+                <span class="text-xs font-bold text-slate-500">Saralash turi:</span>
+                <select onchange="setFilter('sort', this.value)" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-xs font-bold">
+                  <option value="popular" ${f.sort === 'popular' ? 'selected' : ''}>Most Popular</option>
+                  <option value="newest" ${f.sort === 'newest' ? 'selected' : ''}>Newest</option>
+                  <option value="cheapest" ${f.sort === 'cheapest' ? 'selected' : ''}>Cheapest (Arzonroq)</option>
+                  <option value="date_soonest" ${f.sort === 'date_soonest' ? 'selected' : ''}>Date: Soonest (Yaqin sana)</option>
+                </select>
+              </div>
+
+              ${pageItems.length ? `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  ${pageItems.map(renderEventCard).join('')}
+                </div>
+              ` : `
+                <div class="bg-white dark:bg-navy-800 rounded-2xl p-12 text-center border border-slate-200 dark:border-white/10 space-y-3">
+                  <div class="text-4xl">🎟️</div>
+                  <h3 class="font-display font-bold text-xl">Mos tadbir topilmadi</h3>
+                  <p class="text-xs text-slate-500 max-w-sm mx-auto">Filtr parametrlarini o'zgartirib ko'ring yoki barcha tadbirlarni ko'rsating.</p>
+                  <button onclick="resetCatalogFilters()" class="px-5 py-2.5 rounded-xl brand-gradient text-white text-xs font-bold">Filtrlarni tiklash</button>
+                </div>
+              `}
+
+              <!-- PAGINATION -->
+              ${totalPages > 1 ? `
+                <div class="flex items-center justify-center gap-2 pt-4">
+                  ${Array.from({ length: totalPages }, (_, idx) => idx + 1).map(p => `
+                    <button onclick="setFilter('page', ${p})" class="w-10 h-10 rounded-xl text-xs font-bold transition ${f.page === p ? 'brand-gradient text-white shadow-glow-purple' : 'bg-white dark:bg-navy-800 border border-slate-200 dark:border-white/10'}">
+                      ${p}
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setFilter(key, val) {
+      APP_STATE.filters[key] = val;
+      if (key !== 'page') APP_STATE.filters.page = 1;
+      renderCurrentView();
+    }
+
+    function resetCatalogFilters() {
+      APP_STATE.filters = {
+        search: '',
+        category: 'all',
+        city: 'all',
+        date: '',
+        priceType: 'all',
+        maxPrice: 1500000,
+        onlyTrending: false,
+        onlyUpcoming: false,
+        sort: 'popular',
+        page: 1,
+        perPage: 6
+      };
+      renderCurrentView();
+    }
+
+    // --- 6.3 EVENT DETAILS PAGE ---
+    function renderEventDetailsView(eventId) {
+      const ev = STORE.events.find(e => e.id === eventId) || STORE.events[0];
+      if (!STORE.recentViews.includes(ev.id)) {
+        STORE.recentViews.unshift(ev.id);
+        STORE.recentViews = STORE.recentViews.slice(0, 6);
+        saveStore();
+      }
+
+      const isFav = STORE.favorites.includes(ev.id);
+      const related = STORE.events.filter(e => e.id !== ev.id && (e.category === ev.category || e.city === ev.city)).slice(0, 3);
+      const mapsQuery = encodeURIComponent(`${ev.venue}, ${ev.address}, ${ev.city}, Uzbekistan`);
+
+      return `
+        <div class="view-enter max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+          <button onclick="navigate('events')" class="text-xs font-bold text-purple-accent dark:text-purple-glow hover:underline">
+            ← Tadbirlarga qaytish
+          </button>
+
+          <!-- Hero Cover -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="relative h-72 sm:h-[430px] rounded-3xl overflow-hidden shadow-xl bg-navy-950">
+                <img src="${ev.image}" onerror="handleImgError(this)" alt="${ev.title}" class="w-full h-full object-cover" />
+                <span class="absolute top-4 left-4 px-3 py-1 rounded-xl brand-gradient text-white text-xs font-bold">
+                  ${CATEGORY_LABELS_UZ[ev.category] || ev.category}
+                </span>
+              </div>
+
+              <!-- Event Gallery -->
+              <div class="grid grid-cols-3 gap-3">
+                ${(ev.gallery || [ev.image]).map(gUrl => `
+                  <img src="${gUrl}" onerror="handleImgError(this)" alt="${ev.title} galereya" class="h-24 sm:h-28 w-full object-cover rounded-xl border border-slate-200 dark:border-white/10" />
+                `).join('')}
+              </div>
+
+              <!-- Description & Rules -->
+              <div class="bg-white dark:bg-navy-800 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 space-y-5">
+                <h2 class="font-display text-2xl font-bold">Tadbir haqida batafsil</h2>
+                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">${ev.description}</p>
+
+                <div class="pt-4 border-t border-slate-100 dark:border-white/10 space-y-2">
+                  <h3 class="font-display font-bold text-base text-coral-accent">Tadbir qoidalari va cheklovlar</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Yosh chegarasi: <strong>${ev.ageRestriction || '0+'}</strong></p>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${ev.rules || 'Standart tadbir qoidalari amal qiladi.'}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Booking & Venue Sidebar (5 cols) -->
+            <div class="lg:col-span-5 space-y-6 bg-white dark:bg-navy-800 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 shadow-lg sticky top-24">
+              <div>
+                <div class="text-xs font-bold text-coral-accent uppercase">${formatDateUz(ev.date)} • ${ev.time}</div>
+                <h1 class="font-display text-2xl sm:text-3xl font-bold mt-1">${ev.title}</h1>
+              </div>
+
+              <div class="space-y-2.5 text-xs sm:text-sm border-y border-slate-100 dark:border-white/10 py-4">
+                <div class="flex justify-between"><span class="text-slate-400">Shahar / Zal:</span><span class="font-bold text-right">${ev.venue}, ${ev.city}</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Manzil:</span><span class="font-semibold text-right">${ev.address}</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Tashkilotchi:</span><span class="font-semibold">${ev.organizer}</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Qolgan chiptalar:</span><span class="font-bold text-emerald-500">${ev.availableTickets} ta</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Narxlar:</span><span class="font-display font-bold text-purple-accent dark:text-purple-glow">${formatUZS(getMinPrice(ev))} dan</span></div>
+              </div>
+
+              <!-- Price Tiers Preview -->
+              <div>
+                <div class="text-xs font-bold uppercase text-slate-400 mb-2">Chipta toifalari</div>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  ${Object.entries(ev.prices || {}).map(([tier, pr]) => `
+                    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200/70 dark:border-white/10 flex justify-between">
+                      <span class="font-semibold">${tier}</span>
+                      <span class="font-bold text-purple-accent dark:text-purple-glow">${formatUZS(pr)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Primary Book CTA -->
+              <button onclick="startBookingForEvent('${ev.id}')" class="w-full py-4 rounded-2xl brand-gradient text-white font-display font-bold text-base shadow-glow-purple hover:opacity-95 transition">
+                Chipta xarid qilish & Joy tanlash →
+              </button>
+
+              <!-- Secondary Actions -->
+              <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+                <button onclick="toggleFavorite('${ev.id}')" class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-navy-900 hover:bg-slate-200 dark:hover:bg-navy-700 transition">
+                  ${isFav ? '❤️ Sevimlilarda' : '🤍 Sevimliga qo\'shish'}
+                </button>
+                <button onclick="shareEventLink('${ev.title}')" class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-navy-900 hover:bg-slate-200 dark:hover:bg-navy-700 transition">
+                  🔗 Ulashish (Share)
+                </button>
+                <a href="https://www.google.com/maps/search/?api=1&query=${mapsQuery}" target="_blank" rel="noopener" class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-navy-900 hover:bg-slate-200 dark:hover:bg-navy-700 text-center transition">
+                  🗺️ Google Maps
+                </a>
+                <button onclick="openContactOrganizerModal('${ev.id}')" class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-navy-900 hover:bg-slate-200 dark:hover:bg-navy-700 transition">
+                  ✉️ Tashkilotchi bilan aloqa
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Related Events -->
+          ${related.length ? `
+            <section class="pt-6">
+              <h2 class="font-display text-2xl font-bold mb-6">O'xshash tadbirlar</h2>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                ${related.map(renderEventCard).join('')}
+              </div>
+            </section>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function startBookingForEvent(eventId) {
+      APP_STATE.booking.eventId = eventId;
+      APP_STATE.booking.selectedSeats = [];
+      APP_STATE.booking.quantity = 1;
+      APP_STATE.booking.promoCode = '';
+      APP_STATE.booking.discountPercent = 0;
+      navigate('checkout', eventId);
+    }
+
+    function toggleFavorite(eventId) {
+      const idx = STORE.favorites.indexOf(eventId);
+      if (idx >= 0) {
+        STORE.favorites.splice(idx, 1);
+        showToast("Sevimlilar ro'yxatidan olib tashlandi", 'info');
+      } else {
+        STORE.favorites.unshift(eventId);
+        showToast("Sevimli tadbirlarga qo'shildi!", 'success');
+      }
+      saveStore();
+      renderCurrentView();
+    }
+
+    function shareEventLink(title) {
+      showToast(`"${title}" havolasi nusxalandi (Demo)`, 'success');
+    }
+
+    function openContactOrganizerModal(eventId) {
+      const ev = STORE.events.find(e => e.id === eventId);
+      if (!ev) return;
+      document.getElementById('action-modal-title').textContent = `Tashkilotchi: ${ev.organizer}`;
+      document.getElementById('action-modal-body').innerHTML = `
+        <form onsubmit="sendOrganizerMessage(event)" class="space-y-4">
+          <p class="text-xs text-slate-500">Tadbir: <strong>${ev.title}</strong> (${ev.organizerEmail})</p>
+          <div>
+            <label class="block text-xs font-bold mb-1">Xabaringiz</label>
+            <textarea rows="3" required placeholder="Chipta, guruh buyurtmasi yoki zal haqida savolingiz..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl brand-gradient text-white font-bold text-sm">Xabar yuborish</button>
+        </form>
+      `;
+      document.getElementById('action-modal').classList.remove('hidden');
+    }
+
+    function sendOrganizerMessage(e) {
+      e.preventDefault();
+      closeActionModal();
+      showToast("Xabaringiz tashkilotchiga yuborildi!", 'success');
+    }
+
+    // --- 6.4 CHECKOUT & INTERACTIVE SEAT SELECTION ---
+    function renderCheckoutView(eventId) {
+      const ev = STORE.events.find(e => e.id === eventId) || STORE.events[0];
+      APP_STATE.booking.eventId = ev.id;
+      const tiers = Object.keys(ev.prices || { 'Standard': 150000 });
+      if (!tiers.includes(APP_STATE.booking.ticketType)) {
+        APP_STATE.booking.ticketType = tiers[0];
+      }
+
+      const activeTier = APP_STATE.booking.ticketType;
+      const unitPrice = Number(ev.prices[activeTier] || 0);
+      const seatCount = APP_STATE.booking.selectedSeats.length;
+      const effectiveQty = seatCount > 0 ? seatCount : APP_STATE.booking.quantity;
+      const subtotal = unitPrice * effectiveQty;
+      const discountAmt = Math.round(subtotal * (APP_STATE.booking.discountPercent / 100));
+      const afterDiscount = Math.max(0, subtotal - discountAmt);
+      const serviceFee = Math.round(afterDiscount * ((STORE.settings.serviceFeePercent || 5) / 100));
+      const grandTotal = afterDiscount + serviceFee;
+
+      const paymentMethods = [
+        { id: 'Click (Demo)', label: 'Click (Demo)', desc: 'Tezkor demo to\'lov' },
+        { id: 'Payme (Demo)', label: 'Payme (Demo)', desc: 'Tezkor demo to\'lov' },
+        { id: 'Uzum Bank (Demo)', label: 'Uzum Bank (Demo)', desc: 'Demo karta/ilova' },
+        { id: 'Bank Card (Demo)', label: 'Bank Card (Demo)', desc: 'Humo / UzCard / Visa Demo' }
+      ];
+
+      return `
+        <div class="view-enter max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold">
+                ⚠️ DEMO TO'LOV REJIMI — Haqiqiy moliyaviy tranzaksiya amalga oshirilmaydi
+              </span>
+              <h1 class="font-display text-3xl sm:text-4xl font-bold mt-2">Chipta Buyurtma Qilish</h1>
+              <p class="text-sm text-slate-500">${ev.title} • ${formatDateUz(ev.date)}, ${ev.time} • ${ev.venue}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- LEFT: SEAT MAP & TICKET OPTIONS (7 cols) -->
+            <div class="lg:col-span-7 space-y-6">
+              <!-- Interactive Venue Seat Map -->
+              <div class="bg-white dark:bg-navy-800 p-6 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h2 class="font-display font-bold text-lg">Zal Joyini Tanlash (Seat Selection)</h2>
+                  <button onclick="clearSelectedSeats()" class="text-xs font-bold text-coral-accent hover:underline">Joy tanlovini bekor qilish</button>
+                </div>
+
+                <!-- Stage Indicator -->
+                <div class="w-full py-2.5 rounded-xl bg-navy-950 text-white text-center text-xs font-display font-bold tracking-[0.25em] uppercase border border-purple-accent/50">
+                  SAHNA / STAGE
+                </div>
+
+                <!-- Legend -->
+                <div class="flex flex-wrap gap-4 text-xs font-semibold justify-center">
+                  <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-purple-accent inline-block"></span> VIP</span>
+                  <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-sky-500 inline-block"></span> Premium</span>
+                  <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span> Standard</span>
+                  <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-coral-accent inline-block"></span> Tanlangan</span>
+                  <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-slate-300 dark:bg-slate-700 inline-block"></span> Band (Sold)</span>
+                </div>
+
+                <!-- Interactive Seat Grid Container -->
+                <div id="seat-map-container" class="overflow-x-auto pb-2 space-y-3"></div>
+              </div>
+
+              <!-- Ticket Type & Quantity -->
+              <div class="bg-white dark:bg-navy-800 p-6 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm space-y-4">
+                <h2 class="font-display font-bold text-lg">Chipta Turi va Soni</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  ${tiers.map(t => `
+                    <button type="button" onclick="selectTicketTier('${t}')" class="p-3.5 rounded-xl border text-left transition ${activeTier === t ? 'border-purple-accent bg-purple-accent/10 ring-2 ring-purple-accent/30' : 'border-slate-200 dark:border-white/10'}">
+                      <div class="flex items-center justify-between">
+                        <span class="font-bold text-sm">${t}</span>
+                        <span class="font-display font-bold text-xs text-purple-accent dark:text-purple-glow">${formatUZS(ev.prices[t])}</span>
+                      </div>
+                    </button>
+                  `).join('')}
+                </div>
+
+                <div class="flex items-center justify-between pt-2">
+                  <div>
+                    <div class="text-xs font-bold">Chiptalar soni</div>
+                    <div class="text-[11px] text-slate-400">${seatCount > 0 ? `${seatCount} ta joy tanlangan (avtomatik moslashtirildi)` : "Qo'lda miqdorni tanlang"}</div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="changeTicketQty(-1)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-navy-900 font-bold text-base">−</button>
+                    <span class="w-8 text-center font-display font-bold text-base">${effectiveQty}</span>
+                    <button type="button" onclick="changeTicketQty(1)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-navy-900 font-bold text-base">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: CHECKOUT FORM & ORDER SUMMARY (5 cols) -->
+            <form onsubmit="processDemoCheckout(event, '${ev.id}')" class="lg:col-span-5 bg-white dark:bg-navy-800 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 shadow-xl space-y-5">
+              <h2 class="font-display text-xl font-bold">Xarid ma'lumotlari</h2>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">Xaridor F.I.Sh. *</label>
+                <input id="chk-name" type="text" required value="${STORE.currentUser?.name || ''}" placeholder="Ism Familiya" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold mb-1">Email *</label>
+                  <input id="chk-email" type="email" required value="${STORE.currentUser?.email || ''}" placeholder="email@example.uz" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">Telefon *</label>
+                  <input id="chk-phone" type="tel" required value="${STORE.currentUser?.phone || '+998 90 000 00 00'}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" />
+                </div>
+              </div>
+
+              <!-- Promo Code -->
+              <div>
+                <label class="block text-xs font-bold mb-1">Promo-kod (Demo: TICKETON10, TASHKENT20)</label>
+                <div class="flex gap-2">
+                  <input id="chk-promo" type="text" value="${APP_STATE.booking.promoCode}" placeholder="TICKETON10" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-xs uppercase font-bold" />
+                  <button type="button" onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-navy-900 dark:bg-purple-accent text-white text-xs font-bold">Qo'llash</button>
+                </div>
+              </div>
+
+              <!-- Demo Payment Methods -->
+              <div>
+                <label class="block text-xs font-bold mb-2">To'lov usulini tanlang (Demo)</label>
+                <div class="grid grid-cols-2 gap-2">
+                  ${paymentMethods.map(pm => `
+                    <button type="button" onclick="APP_STATE.booking.paymentMethod='${pm.id}'; renderCurrentView()" class="p-3 rounded-xl border text-left transition ${APP_STATE.booking.paymentMethod === pm.id ? 'border-coral-accent bg-coral-accent/10' : 'border-slate-200 dark:border-white/10'}">
+                      <div class="font-bold text-xs">${pm.label}</div>
+                      <div class="text-[10px] text-slate-400">${pm.desc}</div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Price Breakdown -->
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-900 space-y-2 text-xs border border-slate-200/70 dark:border-white/10">
+                <div class="flex justify-between"><span>Tanlangan joylar:</span><span class="font-bold">${seatCount ? APP_STATE.booking.selectedSeats.join(', ') : 'Erkin / Zal bo\'yicha'}</span></div>
+                <div class="flex justify-between"><span>Chipta turi (${activeTier} × ${effectiveQty}):</span><span class="font-bold">${formatUZS(subtotal)}</span></div>
+                ${discountAmt > 0 ? `<div class="flex justify-between text-emerald-600 font-bold"><span>Chegirma (${APP_STATE.booking.promoCode}):</span><span>−${formatUZS(discountAmt)}</span></div>` : ''}
+                <div class="flex justify-between"><span>Servis yig'imi (${STORE.settings.serviceFeePercent}%):</span><span>${formatUZS(serviceFee)}</span></div>
+                <div class="flex justify-between pt-2 border-t border-slate-200 dark:border-white/10 text-base font-display font-bold text-slate-900 dark:text-white">
+                  <span>Jami to'lov:</span>
+                  <span class="text-coral-accent">${formatUZS(grandTotal)}</span>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-4 rounded-2xl brand-gradient text-white font-display font-bold text-base shadow-glow-purple hover:opacity-95 transition">
+                Demo To'lovni Tasdiqlash →
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSeatMap() {
+      const container = document.getElementById('seat-map-container');
+      if (!container) return;
+      const ev = STORE.events.find(e => e.id === APP_STATE.booking.eventId) || STORE.events[0];
+      const sold = ev.soldSeats || [];
+      const selected = APP_STATE.booking.selectedSeats || [];
+
+      const rows = [
+        { prefix: 'VIP-1', zone: 'VIP', color: 'bg-purple-accent text-white', count: 6 },
+        { prefix: 'PRM-2', zone: 'Premium', color: 'bg-sky-500 text-white', count: 8 },
+        { prefix: 'STD-3', zone: 'Standard', color: 'bg-emerald-500 text-white', count: 8 },
+        { prefix: 'STD-4', zone: 'Standard', color: 'bg-emerald-500 text-white', count: 8 }
+      ];
+
+      container.innerHTML = rows.map(r => `
+        <div class="flex items-center justify-center gap-1.5 sm:gap-2 min-w-max mx-auto">
+          <span class="w-16 text-[10px] font-bold text-slate-400">${r.prefix}</span>
+          ${Array.from({ length: r.count }, (_, idx) => {
+            const seatCode = `${r.prefix}-${idx + 1}`;
+            const isSold = sold.includes(seatCode);
+            const isSel = selected.includes(seatCode);
+            let btnClass = r.color;
+            if (isSold) btnClass = 'bg-slate-300 dark:bg-slate-700 text-slate-500 cursor-not-allowed line-through';
+            else if (isSel) btnClass = 'bg-coral-accent text-white ring-2 ring-coral-accent/40';
+
+            return `
+              <button type="button" ${isSold ? 'disabled' : ''} onclick="toggleSeatSelection('${seatCode}', '${r.zone}')" title="${seatCode} (${r.zone})" class="seat-btn w-8 h-8 rounded-lg text-[10px] font-bold ${btnClass}">
+                ${idx + 1}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+
+    function toggleSeatSelection(seatCode, zoneName) {
+      const arr = APP_STATE.booking.selectedSeats;
+      const idx = arr.indexOf(seatCode);
+      if (idx >= 0) {
+        arr.splice(idx, 1);
+      } else {
+        if (arr.length >= 6) {
+          showToast("Bir buyurtmada maksimal 6 ta joy tanlash mumkin", 'info');
+          return;
+        }
+        arr.push(seatCode);
+        const ev = STORE.events.find(e => e.id === APP_STATE.booking.eventId);
+        if (ev && ev.prices && ev.prices[zoneName]) {
+          APP_STATE.booking.ticketType = zoneName;
+        }
+      }
+      renderCurrentView();
+    }
+
+    function clearSelectedSeats() {
+      APP_STATE.booking.selectedSeats = [];
+      renderCurrentView();
+    }
+
+    function selectTicketTier(tier) {
+      APP_STATE.booking.ticketType = tier;
+      renderCurrentView();
+    }
+
+    function changeTicketQty(delta) {
+      if (APP_STATE.booking.selectedSeats.length > 0) {
+        showToast("Joylar tanlanganda miqdor tanlangan joylarga teng bo'ladi", 'info');
+        return;
+      }
+      const next = APP_STATE.booking.quantity + delta;
+      if (next >= 1 && next <= 8) {
+        APP_STATE.booking.quantity = next;
+        renderCurrentView();
+      }
+    }
+
+    function applyPromoCode() {
+      const code = (document.getElementById('chk-promo')?.value || '').trim().toUpperCase();
+      const promos = STORE.settings.promoCodes || {};
+      if (promos[code]) {
+        APP_STATE.booking.promoCode = code;
+        APP_STATE.booking.discountPercent = promos[code];
+        showToast(`Promo-kod qo'llandi: ${promos[code]}% chegirma (Demo)!`, 'success');
+      } else {
+        APP_STATE.booking.promoCode = '';
+        APP_STATE.booking.discountPercent = 0;
+        showToast("Promo-kod topilmadi. Sinab ko'ring: TICKETON10 yoki TASHKENT20", 'error');
+      }
+      renderCurrentView();
+    }
+
+    function processDemoCheckout(e, eventId) {
+      e.preventDefault();
+      const ev = STORE.events.find(item => item.id === eventId);
+      if (!ev) return;
+
+      const customerName = document.getElementById('chk-name').value.trim();
+      const customerEmail = document.getElementById('chk-email').value.trim();
+      const customerPhone = document.getElementById('chk-phone').value.trim();
+
+      const activeTier = APP_STATE.booking.ticketType;
+      const unitPrice = Number(ev.prices[activeTier] || 0);
+      const selSeats = [...APP_STATE.booking.selectedSeats];
+      const qty = selSeats.length > 0 ? selSeats.length : APP_STATE.booking.quantity;
+
+      const subtotal = unitPrice * qty;
+      const discountAmount = Math.round(subtotal * (APP_STATE.booking.discountPercent / 100));
+      const afterDiscount = Math.max(0, subtotal - discountAmount);
+      const serviceFee = Math.round(afterDiscount * ((STORE.settings.serviceFeePercent || 5) / 100));
+      const totalAmount = afterDiscount + serviceFee;
+
+      const orderId = 'ORD-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const generatedTickets = Array.from({ length: qty }, (_, idx) => {
+        const seatLabel = selSeats[idx] || `GA-${idx + 1}`;
+        return {
+          ticketId: `TKT-${Math.floor(1000 + Math.random() * 9000)}-${idx + 1}`,
+          type: activeTier,
+          seat: seatLabel,
+          price: unitPrice
+        };
+      });
+
+      const newOrder = {
+        orderId,
+        eventId: ev.id,
+        eventTitle: ev.title,
+        eventDate: ev.date,
+        eventTime: ev.time,
+        eventVenue: `${ev.venue}, ${ev.city}`,
+        eventImage: ev.image,
+        customerName,
+        customerEmail,
+        customerPhone,
+        paymentMethod: APP_STATE.booking.paymentMethod,
+        promoApplied: APP_STATE.booking.promoCode || null,
+        discountAmount,
+        serviceFee,
+        totalAmount,
+        createdAt: '2026-12-09',
+        tickets: generatedTickets
+      };
+
+      // Mark seats sold & decrement available tickets
+      if (selSeats.length > 0) {
+        ev.soldSeats = [...new Set([...(ev.soldSeats || []), ...selSeats])];
+      }
+      ev.availableTickets = Math.max(0, Number(ev.availableTickets || 100) - qty);
+
+      STORE.orders.unshift(newOrder);
+      APP_STATE.lastOrderId = orderId;
+      APP_STATE.booking.selectedSeats = [];
+      APP_STATE.booking.quantity = 1;
+      APP_STATE.booking.promoCode = '';
+      APP_STATE.booking.discountPercent = 0;
+
+      saveStore();
+      showToast("Demo buyurtma muvaffaqiyatli yaratildi! Elektron chipta tayyor.", 'success');
+      navigate('confirmation', orderId);
+    }
+
+    // --- 6.5 DIGITAL TICKET RENDERER WITH DETERMINISTIC CANVAS QR CODE ---
+    function renderDigitalTicketCard(order, ticket) {
+      const canvasId = `qr-${order.orderId}-${ticket.ticketId}`;
+      return `
+        <div class="bg-white dark:bg-navy-800 rounded-2xl border-2 border-dashed border-purple-accent/50 p-5 shadow-md flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div class="space-y-2 flex-1 w-full">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-sm tracking-tight">TICKE<span class="text-coral-accent">TON</span> PASS</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-accent/15 text-purple-accent dark:text-purple-300">DEMO QR</span>
+            </div>
+            <h3 class="font-display font-bold text-lg">${order.eventTitle}</h3>
+            <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300 pt-1">
+              <div><span class="text-slate-400">Xaridor:</span> <strong>${order.customerName}</strong></div>
+              <div><span class="text-slate-400">Joy (Seat):</span> <strong>${ticket.seat}</strong></div>
+              <div><span class="text-slate-400">Toifa:</span> <strong>${ticket.type}</strong></div>
+              <div><span class="text-slate-400">Sana / Vaqt:</span> <strong>${formatDateUz(order.eventDate)}, ${order.eventTime}</strong></div>
+              <div class="col-span-2"><span class="text-slate-400">Manzil:</span> <strong>${order.eventVenue}</strong></div>
+              <div><span class="text-slate-400">Ticket ID:</span> <code class="font-bold">${ticket.ticketId}</code></div>
+              <div><span class="text-slate-400">Order ID:</span> <code class="font-bold">${order.orderId}</code></div>
+            </div>
+            <p class="text-[10px] text-slate-400 pt-1">Demo QR-kod: haqiqiy kirish skanerlash uchun backend tizimi talab etiladi.</p>
+          </div>
+
+          <div class="flex flex-col items-center shrink-0">
+            <canvas id="${canvasId}" width="116" height="116" data-qr="${order.orderId}|${ticket.ticketId}|${order.eventTitle}|${ticket.seat}" class="qr-target rounded-xl border border-slate-200 dark:border-white/10 bg-white p-1.5"></canvas>
+            <span class="text-[10px] font-mono text-slate-400 mt-1">${ticket.ticketId}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAllOrderQRCodes() {
+      setTimeout(() => {
+        document.querySelectorAll('canvas.qr-target').forEach(canvas => {
+          const payload = canvas.getAttribute('data-qr') || 'TICKETON';
+          drawDeterministicQR(canvas, payload);
+        });
+      }, 30);
+    }
+
+    function drawDeterministicQR(canvas, text) {
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const size = canvas.width;
+      const modules = 21;
+      const cell = Math.floor(size / modules);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, size, size);
+
+      // Hash text into deterministic bits
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      ctx.fillStyle = '#070B19';
+      for (let r = 0; r < modules; r++) {
+        for (let c = 0; c < modules; c++) {
+          // Corner finder patterns
+          const inTopLeft = r < 7 && c < 7;
+          const inTopRight = r < 7 && c >= modules - 7;
+          const inBottomLeft = r >= modules - 7 && c < 7;
+
+          let dark = false;
+          if (inTopLeft || inTopRight || inBottomLeft) {
+            const lr = inBottomLeft ? r - (modules - 7) : r;
+            const lc = inTopRight ? c - (modules - 7) : c;
+            dark = lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
+          } else {
+            const bitSeed = (hash ^ (r * 73856093) ^ (c * 19349663)) >>> 0;
+            dark = (bitSeed % 3) === 0;
+          }
+
+          if (dark) {
+            ctx.fillRect(c * cell, r * cell, cell, cell);
+          }
+        }
+      }
+    }
+
+    function renderConfirmationView(orderId) {
+      const order = STORE.orders.find(o => o.orderId === orderId) || STORE.orders[0];
+      if (!order) return renderMyTicketsView();
+
+      return `
+        <div class="view-enter max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+          <div class="bg-white dark:bg-navy-800 rounded-3xl p-8 border border-emerald-500/30 shadow-xl text-center space-y-3">
+            <div class="w-14 h-14 rounded-full bg-emerald-500/15 text-emerald-500 mx-auto flex items-center justify-center text-2xl font-bold">✓</div>
+            <h1 class="font-display text-3xl font-bold">Buyurtma Tasdiqlandi (Demo)</h1>
+            <p class="text-sm text-slate-500">Order ID: <strong>${order.orderId}</strong> • To'lov usuli: <strong>${order.paymentMethod}</strong> • Jami: <strong class="text-coral-accent">${formatUZS(order.totalAmount)}</strong></p>
+            <div class="pt-3 flex flex-wrap justify-center gap-3 no-print">
+              <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-navy-900 dark:bg-purple-accent text-white text-xs font-bold">🖨️ Chiptani Chop Etish / Saqlash</button>
+              <button onclick="navigate('my-tickets')" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 text-xs font-bold">Mening Chiptalarim</button>
+            </div>
+          </div>
+
+          <div id="printable-ticket-area" class="space-y-4">
+            ${(order.tickets || []).map(t => renderDigitalTicketCard(order, t)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMyTicketsView() {
+      const allTickets = [];
+      STORE.orders.forEach(ord => {
+        (ord.tickets || []).forEach(t => allTickets.push({ order: ord, ticket: t }));
+      });
+
+      return `
+        <div class="view-enter max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="font-display text-3xl sm:text-4xl font-bold">Mening Elektron Chiptalarim</h1>
+              <p class="text-sm text-slate-500 mt-1">Jami ${allTickets.length} ta elektron chipta mavjud</p>
+            </div>
+            <div class="flex gap-2 no-print">
+              <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-white/10 text-xs font-bold">Chop etish</button>
+              <button onclick="openEventsCategory('all')" class="px-4 py-2.5 rounded-xl brand-gradient text-white text-xs font-bold">+ Yana chipta olish</button>
+            </div>
+          </div>
+
+          <div id="printable-ticket-area" class="space-y-4">
+            ${allTickets.length ? allTickets.map(item => renderDigitalTicketCard(item.order, item.ticket)).join('') : `
+              <div class="bg-white dark:bg-navy-800 rounded-2xl p-12 text-center border border-slate-200 dark:border-white/10 space-y-3">
+                <p class="text-sm text-slate-500">Sizda hali elektron chiptalar yo'q.</p>
+                <button onclick="openEventsCategory('all')" class="px-5 py-2.5 rounded-xl brand-gradient text-white text-xs font-bold">Tadbirlarni tanlash</button>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 6.6 USER ACCOUNT, LOGIN & REGISTER ---
+    function renderLoginView() {
+      return `
+        <div class="view-enter max-w-md mx-auto px-4 py-14">
+          <div class="bg-white dark:bg-navy-800 rounded-3xl p-8 border border-slate-200 dark:border-white/10 shadow-xl space-y-5">
+            <h1 class="font-display text-2xl font-bold text-center">TICKETON — Kirish</h1>
+            <p class="text-xs text-center text-slate-500">Demo autentifikatsiya (LocalStorage)</p>
+            <form onsubmit="handleUserLogin(event)" class="space-y-4">
+              <div><label class="block text-xs font-bold mb-1">Email</label><input id="login-email" type="email" required value="${STORE.currentUser?.email || 'javohir.demo@ticketon.uz'}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">Parol</label><input id="login-pass" type="password" required value="demo1234" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" /></div>
+              <label class="flex items-center gap-2 text-xs"><input type="checkbox" checked class="rounded accent-purple-600" /><span>Meni eslab qol (Remember me)</span></label>
+              <button type="submit" class="w-full py-3 rounded-xl brand-gradient text-white font-bold text-sm">Kirish</button>
+            </form>
+            <p class="text-xs text-center text-slate-500">Akkauntingiz yo'qmi? <button onclick="navigate('register')" class="text-purple-accent font-bold hover:underline">Ro'yxatdan o'tish</button></p>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleUserLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const existing = STORE.users.find(u => u.email.toLowerCase() === email.toLowerCase());
+      STORE.currentUser = {
+        id: existing ? existing.id : 'USR-NEW',
+        name: existing ? existing.name : email.split('@')[0],
+        email,
+        phone: existing ? existing.phone : '+998 90 111 22 33',
+        city: existing ? existing.city : 'Toshkent',
+        loggedIn: true
+      };
+      saveStore();
+      showToast("Tizimga muvaffaqiyatli kirdingiz!", 'success');
+      navigate('profile');
+    }
+
+    function renderRegisterView() {
+      return `
+        <div class="view-enter max-w-md mx-auto px-4 py-14">
+          <div class="bg-white dark:bg-navy-800 rounded-3xl p-8 border border-slate-200 dark:border-white/10 shadow-xl space-y-5">
+            <h1 class="font-display text-2xl font-bold text-center">Ro'yxatdan o'tish</h1>
+            <form onsubmit="handleUserRegister(event)" class="space-y-3.5">
+              <div><label class="block text-xs font-bold mb-1">To'liq ism (Full name) *</label><input id="reg-name" type="text" required placeholder="Aziza Sobirova" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">Email *</label><input id="reg-email" type="email" required placeholder="aziza@example.uz" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">Telefon *</label><input id="reg-phone" type="tel" required placeholder="+998 91 234 56 78" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">Parol *</label><input id="reg-pass" type="password" required minlength="6" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">Parolni tasdiqlang *</label><input id="reg-pass2" type="password" required minlength="6" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" /></div>
+              <button type="submit" class="w-full py-3 rounded-xl brand-gradient text-white font-bold text-sm">Akkaunt yaratish</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleUserRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const p1 = document.getElementById('reg-pass').value;
+      const p2 = document.getElementById('reg-pass2').value;
+      if (p1 !== p2) {
+        showToast("Parollar bir xil emas!", 'error');
+        return;
+      }
+      const newUser = { id: 'USR-' + Date.now(), name, email, phone, role: 'user', city: 'Toshkent', status: 'active' };
+      STORE.users.push(newUser);
+      STORE.currentUser = { ...newUser, loggedIn: true };
+      saveStore();
+      showToast("Akkaunt muvaffaqiyatli yaratildi!", 'success');
+      navigate('profile');
+    }
+
+    function renderProfileView() {
+      const u = STORE.currentUser || { name: 'Mehmon', email: 'guest@ticketon.uz', phone: '', city: 'Toshkent' };
+      const favEvents = STORE.events.filter(e => STORE.favorites.includes(e.id));
+
+      return `
+        <div class="view-enter max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Sidebar -->
+          <div class="lg:col-span-4 bg-white dark:bg-navy-800 p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-4 h-fit">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl brand-gradient text-white font-display font-bold text-lg flex items-center justify-center">
+                ${(u.name || 'U')[0].toUpperCase()}
+              </div>
+              <div>
+                <h2 class="font-display font-bold text-lg">${u.name}</h2>
+                <p class="text-xs text-slate-400">${u.email}</p>
+              </div>
+            </div>
+
+            <div class="space-y-1 text-xs font-bold pt-2">
+              <button onclick="APP_STATE.profileTab='tickets'; renderCurrentView()" class="w-full text-left px-3.5 py-2.5 rounded-xl ${APP_STATE.profileTab === 'tickets' ? 'bg-purple-accent text-white' : 'hover:bg-slate-100 dark:hover:bg-navy-900'}">🎟️ My Tickets</button>
+              <button onclick="APP_STATE.profileTab='orders'; renderCurrentView()" class="w-full text-left px-3.5 py-2.5 rounded-xl ${APP_STATE.profileTab === 'orders' ? 'bg-purple-accent text-white' : 'hover:bg-slate-100 dark:hover:bg-navy-900'}">🧾 My Orders (${STORE.orders.length})</button>
+              <button onclick="APP_STATE.profileTab='favorites'; renderCurrentView()" class="w-full text-left px-3.5 py-2.5 rounded-xl ${APP_STATE.profileTab === 'favorites' ? 'bg-purple-accent text-white' : 'hover:bg-slate-100 dark:hover:bg-navy-900'}">❤️ Favorite Events (${favEvents.length})</button>
+              <button onclick="APP_STATE.profileTab='notifications'; renderCurrentView()" class="w-full text-left px-3.5 py-2.5 rounded-xl ${APP_STATE.profileTab === 'notifications' ? 'bg-purple-accent text-white' : 'hover:bg-slate-100 dark:hover:bg-navy-900'}">🔔 Notifications (${STORE.notifications.length})</button>
+              <button onclick="APP_STATE.profileTab='settings'; renderCurrentView()" class="w-full text-left px-3.5 py-2.5 rounded-xl ${APP_STATE.profileTab === 'settings' ? 'bg-purple-accent text-white' : 'hover:bg-slate-100 dark:hover:bg-navy-900'}">⚙️ Account Settings</button>
+              <button onclick="logoutDemoUser()" class="w-full text-left px-3.5 py-2.5 rounded-xl text-coral-accent hover:bg-rose-500/10">🚪 Logout</button>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="lg:col-span-8 bg-white dark:bg-navy-800 p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-6">
+            ${APP_STATE.profileTab === 'tickets' ? `
+              <h3 class="font-display text-xl font-bold">Mening Chiptalarim</h3>
+              <div class="space-y-4">
+                ${STORE.orders.flatMap(o => (o.tickets || []).map(t => renderDigitalTicketCard(o, t))).join('') || '<p class="text-xs text-slate-400">Chiptalar yo\'q.</p>'}
+              </div>
+            ` : ''}
+
+            ${APP_STATE.profileTab === 'orders' ? `
+              <h3 class="font-display text-xl font-bold">Buyurtmalar Tarixi</h3>
+              <div class="space-y-3">
+                ${STORE.orders.map(o => `
+                  <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200/60 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div>
+                      <div class="font-bold text-sm">${o.eventTitle}</div>
+                      <div class="text-slate-400">Order: ${o.orderId} • ${o.paymentMethod} • ${o.createdAt}</div>
+                    </div>
+                    <div class="font-display font-bold text-sm text-coral-accent">${formatUZS(o.totalAmount)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${APP_STATE.profileTab === 'favorites' ? `
+              <h3 class="font-display text-xl font-bold">Sevimli Tadbirlar</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                ${favEvents.length ? favEvents.map(renderEventCard).join('') : '<p class="text-xs text-slate-400">Sevimli tadbirlar hali qo\'shilmagan.</p>'}
+              </div>
+            ` : ''}
+
+            ${APP_STATE.profileTab === 'notifications' ? `
+              <h3 class="font-display text-xl font-bold">Bildirishnomalar</h3>
+              <div class="space-y-2.5">
+                ${STORE.notifications.map(n => `
+                  <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-900 text-xs flex justify-between">
+                    <span>${n.text}</span>
+                    <span class="text-slate-400">${n.time}</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${APP_STATE.profileTab === 'settings' ? `
+              <h3 class="font-display text-xl font-bold">Profil Sozlamalari</h3>
+              <form onsubmit="saveProfileSettings(event)" class="space-y-4">
+                <div><label class="block text-xs font-bold mb-1">Ism Familiya</label><input id="prof-name" value="${u.name}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" /></div>
+                <div><label class="block text-xs font-bold mb-1">Telefon</label><input id="prof-phone" value="${u.phone}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" /></div>
+                <div><label class="block text-xs font-bold mb-1">Shahar</label>
+                  <select id="prof-city" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm">
+                    ${UZ_CITIES.map(c => `<option ${u.city === c ? 'selected' : ''}>${c}</option>`).join('')}
+                  </select>
+                </div>
+                <button type="submit" class="px-5 py-2.5 rounded-xl brand-gradient text-white text-xs font-bold">Saqlash</button>
+              </form>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function saveProfileSettings(e) {
+      e.preventDefault();
+      STORE.currentUser.name = document.getElementById('prof-name').value.trim();
+      STORE.currentUser.phone = document.getElementById('prof-phone').value.trim();
+      STORE.currentUser.city = document.getElementById('prof-city').value;
+      saveStore();
+      showToast("Profil ma'lumotlari yangilandi!", 'success');
+      renderCurrentView();
+    }
+
+    function logoutDemoUser() {
+      STORE.currentUser.loggedIn = false;
+      saveStore();
+      showToast("Akkauntdan chiqildi", 'info');
+      navigate('home');
+    }
+
+    // --- 6.7 ORGANIZER DASHBOARD & CREATE/EDIT EVENT ---
+    function renderOrganizerView() {
+      const totalRevenue = STORE.orders.reduce((s, o) => s + Number(o.totalAmount || 0), 0);
+      const totalSold = STORE.orders.reduce((s, o) => s + (o.tickets ? o.tickets.length : 0), 0);
+
+      return `
+        <div class="view-enter max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-purple-accent/15 text-purple-accent dark:text-purple-300 text-xs font-bold">Organizer Studio</span>
+              <h1 class="font-display text-3xl sm:text-4xl font-bold mt-1">Tashkilotchi Boshqaruv Paneli</h1>
+            </div>
+            <button onclick="navigate('create-event')" class="px-5 py-3 rounded-xl brand-gradient text-white font-bold text-sm shadow-glow-purple">+ Yangi Tadbir Yaratish</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white dark:bg-navy-800 p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+              <div class="text-xs text-slate-400">Jami Tadbirlar</div>
+              <div class="font-display text-3xl font-bold mt-1">${STORE.events.length}</div>
+            </div>
+            <div class="bg-white dark:bg-navy-800 p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+              <div class="text-xs text-slate-400">Sotilgan Chiptalar (Demo)</div>
+              <div class="font-display text-3xl font-bold text-purple-accent mt-1">${totalSold}</div>
+            </div>
+            <div class="bg-white dark:bg-navy-800 p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+              <div class="text-xs text-slate-400">Umumiy Tushum (Demo)</div>
+              <div class="font-display text-2xl font-bold text-coral-accent mt-1">${formatUZS(totalRevenue)}</div>
+            </div>
+          </div>
+
+          <!-- Events Table -->
+          <div class="bg-white dark:bg-navy-800 rounded-2xl p-6 border border-slate-200 dark:border-white/10 overflow-x-auto">
+            <h2 class="font-display font-bold text-lg mb-4">Tadbirlar Ro'yxati</h2>
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="border-b border-slate-200 dark:border-white/10 text-[11px] uppercase text-slate-400">
+                <tr>
+                  <th class="py-3 px-2">Tadbir</th>
+                  <th class="py-3 px-2">Shahar / Sana</th>
+                  <th class="py-3 px-2">Holat</th>
+                  <th class="py-3 px-2 text-right">Amallar</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+                ${STORE.events.map(ev => `
+                  <tr>
+                    <td class="py-3 px-2 font-bold">${ev.title}</td>
+                    <td class="py-3 px-2 text-xs">${ev.city} • ${ev.date}</td>
+                    <td class="py-3 px-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${ev.status === 'approved' ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500'}">${ev.status}</span></td>
+                    <td class="py-3 px-2 text-right space-x-2">
+                      <button onclick="navigate('create-event', '${ev.id}')" class="px-2.5 py-1 rounded bg-purple-accent/15 text-purple-accent text-xs font-bold">Edit</button>
+                      <button onclick="deleteEventById('${ev.id}')" class="px-2.5 py-1 rounded bg-rose-500/15 text-rose-500 text-xs font-bold">Delete</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Recent Participants / Bookings -->
+          <div class="bg-white dark:bg-navy-800 rounded-2xl p-6 border border-slate-200 dark:border-white/10 space-y-3">
+            <h2 class="font-display font-bold text-lg">Ishtirokchilar va Buyurtmalar</h2>
+            ${STORE.orders.map(o => `
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-900 flex flex-wrap justify-between gap-2 text-xs">
+                <div><strong>${o.customerName}</strong> (${o.customerPhone}) — ${o.eventTitle}</div>
+                <div class="font-bold text-purple-accent">${o.tickets.length} chipta • ${formatUZS(o.totalAmount)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCreateEventView(editId = null) {
+      const ev = editId ? STORE.events.find(e => e.id === editId) : null;
+      return `
+        <div class="view-enter max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <button onclick="navigate('organizer')" class="text-xs font-bold text-purple-accent mb-4 inline-block">← Tashkilotchi paneliga qaytish</button>
+          <form onsubmit="saveEventForm(event, '${editId || ''}')" class="bg-white dark:bg-navy-800 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 shadow-xl space-y-5">
+            <h1 class="font-display text-2xl sm:text-3xl font-bold">${ev ? 'Tadbirni Tahrirlash' : 'Yangi Tadbir Yaratish'}</h1>
+
+            <div><label class="block text-xs font-bold mb-1">Tadbir nomi *</label><input id="ev-title" required value="${ev?.title || ''}" placeholder="Masalan: Tashkent Live Jazz Night" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" /></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label class="block text-xs font-bold mb-1">Kategoriya</label>
+                <select id="ev-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm">
+                  ${EVENT_CATEGORIES.map(c => `<option value="${c}" ${ev?.category === c ? 'selected' : ''}>${CATEGORY_LABELS_UZ[c] || c}</option>`).join('')}
+                </select>
+              </div>
+              <div><label class="block text-xs font-bold mb-1">Shahar</label>
+                <select id="ev-city" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm">
+                  ${UZ_CITIES.map(c => `<option ${ev?.city === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div><label class="block text-xs font-bold mb-1">Sana *</label><input id="ev-date" type="date" required value="${ev?.date || '2027-02-15'}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">Vaqt *</label><input id="ev-time" required value="${ev?.time || '19:00'}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">Chiptalar soni</label><input id="ev-qty" type="number" required value="${ev?.availableTickets || 250}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" /></div>
+            </div>
+
+            <div><label class="block text-xs font-bold mb-1">Zal / Joy nomi *</label><input id="ev-venue" required value="${ev?.venue || 'Xalqlar Do\'stligi Saroyi'}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" /></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div><label class="block text-xs font-bold mb-1">Standard narxi (so'm)</label><input id="ev-p-std" type="number" required value="${ev?.prices?.Standard ?? 150000}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">Premium narxi (so'm)</label><input id="ev-p-prm" type="number" required value="${ev?.prices?.Premium ?? 280000}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">VIP narxi (so'm)</label><input id="ev-p-vip" type="number" required value="${ev?.prices?.VIP ?? 500000}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" /></div>
+            </div>
+
+            <div><label class="block text-xs font-bold mb-1">Rasm havolasi (Image URL)</label><input id="ev-img" value="${ev?.image || IMG_POOL.concert3}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" /></div>
+
+            <div><label class="block text-xs font-bold mb-1">Tavsif *</label><textarea id="ev-desc" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm">${ev?.description || ''}</textarea></div>
+
+            <button type="submit" class="w-full py-3.5 rounded-2xl brand-gradient text-white font-bold text-sm">Tadbirni Saqlash</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function saveEventForm(e, editId) {
+      e.preventDefault();
+      const stdP = Number(document.getElementById('ev-p-std').value);
+      const prmP = Number(document.getElementById('ev-p-prm').value);
+      const vipP = Number(document.getElementById('ev-p-vip').value);
+      const imgUrl = document.getElementById('ev-img').value.trim() || IMG_POOL.concert3;
+
+      const payload = {
+        title: document.getElementById('ev-title').value.trim(),
+        category: document.getElementById('ev-cat').value,
+        city: document.getElementById('ev-city').value,
+        date: document.getElementById('ev-date').value,
+        time: document.getElementById('ev-time').value.trim(),
+        availableTickets: Number(document.getElementById('ev-qty').value),
+        venue: document.getElementById('ev-venue').value.trim(),
+        image: imgUrl,
+        gallery: [imgUrl, IMG_POOL.night],
+        description: document.getElementById('ev-desc').value.trim(),
+        prices: {
+          'Standard': stdP,
+          'Student Ticket': Math.round(stdP * 0.7),
+          'Early Bird': Math.round(stdP * 0.85),
+          'Premium': prmP,
+          'VIP': vipP
+        }
+      };
+
+      if (editId) {
+        const idx = STORE.events.findIndex(x => x.id === editId);
+        if (idx >= 0) STORE.events[idx] = { ...STORE.events[idx], ...payload };
+      } else {
+        STORE.events.unshift({
+          id: 'EVT-' + Math.floor(200 + Math.random() * 799),
+          ...payload,
+          address: payload.venue,
+          organizer: STORE.currentUser?.name || 'TICKETON Partner',
+          organizerEmail: 'partner@ticketon.uz',
+          ageRestriction: '12+',
+          rules: 'Standart tadbir qoidalari amal qiladi.',
+          trending: true,
+          popularScore: 88,
+          recommended: true,
+          status: 'approved',
+          soldSeats: []
+        });
+      }
+
+      saveStore();
+      showToast("Tadbir muvaffaqiyatli saqlandi!", 'success');
+      navigate('organizer');
+    }
+
+    function deleteEventById(id) {
+      STORE.events = STORE.events.filter(e => e.id !== id);
+      saveStore();
+      showToast("Tadbir o'chirildi", 'info');
+      renderCurrentView();
+    }
+
+    // --- 6.8 ADMIN PANEL ---
+    function renderAdminView() {
+      const totalRevenue = STORE.orders.reduce((s, o) => s + Number(o.totalAmount || 0), 0);
+      const totalTicketsSold = STORE.orders.reduce((s, o) => s + (o.tickets ? o.tickets.length : 0), 0);
+      const activeEventsCount = STORE.events.filter(e => e.status === 'approved').length;
+
+      return `
+        <div class="view-enter max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-coral-accent/15 text-coral-accent text-xs font-bold">Admin Control Center (Demo)</span>
+              <h1 class="font-display text-3xl sm:text-4xl font-bold mt-1">TICKETON Admin Panel</h1>
+            </div>
+          </div>
+
+          <!-- Admin KPIs -->
+          <div class="grid grid-cols-2 lg:grid-cols-6 gap-4">
+            <div class="bg-white dark:bg-navy-800 p-4 rounded-2xl border border-slate-200 dark:border-white/10">
+              <div class="text-[11px] text-slate-400">Total Events</div>
+              <div class="font-display text-2xl font-bold mt-1">${STORE.events.length}</div>
+            </div>
+            <div class="bg-white dark:bg-navy-800 p-4 rounded-2xl border border-slate-200 dark:border-white/10">
+              <div class="text-[11px] text-slate-400">Total Users</div>
+              <div class="font-display text-2xl font-bold mt-1">${STORE.users.length}</div>
+            </div>
+            <div class="bg-white dark:bg-navy-800 p-4 rounded-2xl border border-slate-200 dark:border-white/10">
+              <div class="text-[11px] text-slate-400">Tickets Sold</div>
+              <div class="font-display text-2xl font-bold text-purple-accent mt-1">${totalTicketsSold}</div>
+            </div>
+            <div class="bg-white dark:bg-navy-800 p-4 rounded-2xl border border-slate-200 dark:border-white/10">
+              <div class="text-[11px] text-slate-400">Total Revenue</div>
+              <div class="font-display text-lg font-bold text-coral-accent mt-1">${formatUZS(totalRevenue)}</div>
+            </div>
+            <div class="bg-white dark:bg-navy-800 p-4 rounded-2xl border border-slate-200 dark:border-white/10">
+              <div class="text-[11px] text-slate-400">Active Events</div>
+              <div class="font-display text-2xl font-bold text-emerald-500 mt-1">${activeEventsCount}</div>
+            </div>
+            <div class="bg-white dark:bg-navy-800 p-4 rounded-2xl border border-slate-200 dark:border-white/10">
+              <div class="text-[11px] text-slate-400">Popular Events</div>
+              <div class="font-display text-2xl font-bold mt-1">${STORE.events.filter(e => e.trending).length}</div>
+            </div>
+          </div>
+
+          <!-- Admin Sub-Tabs -->
+          <div class="flex flex-wrap gap-2">
+            ${['events', 'users', 'orders', 'categories', 'settings'].map(tab => `
+              <button onclick="APP_STATE.adminTab='${tab}'; renderCurrentView()" class="px-4 py-2 rounded-xl text-xs font-bold uppercase ${APP_STATE.adminTab === tab ? 'brand-gradient text-white' : 'bg-white dark:bg-navy-800 border border-slate-200 dark:border-white/10'}">
+                ${tab}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="bg-white dark:bg-navy-800 p-6 rounded-2xl border border-slate-200 dark:border-white/10 overflow-x-auto">
+            ${APP_STATE.adminTab === 'events' ? `
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="border-b border-slate-200 dark:border-white/10 text-[11px] uppercase text-slate-400">
+                  <tr>
+                    <th class="py-2.5 px-2">Tadbir</th>
+                    <th class="py-2.5 px-2">Kategoriya</th>
+                    <th class="py-2.5 px-2">Holat</th>
+                    <th class="py-2.5 px-2 text-right">Moderatsiya</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+                  ${STORE.events.map(ev => `
+                    <tr>
+                      <td class="py-2.5 px-2 font-bold">${ev.title}</td>
+                      <td class="py-2.5 px-2 text-xs">${ev.category}</td>
+                      <td class="py-2.5 px-2 text-xs font-bold">${ev.status}</td>
+                      <td class="py-2.5 px-2 text-right space-x-1.5">
+                        <button onclick="setEventStatus('${ev.id}', 'approved')" class="px-2 py-1 rounded bg-emerald-500/15 text-emerald-500 text-xs font-bold">Approve</button>
+                        <button onclick="setEventStatus('${ev.id}', 'rejected')" class="px-2 py-1 rounded bg-amber-500/15 text-amber-500 text-xs font-bold">Reject</button>
+                        <button onclick="navigate('create-event', '${ev.id}')" class="px-2 py-1 rounded bg-purple-accent/15 text-purple-accent text-xs font-bold">Edit</button>
+                        <button onclick="deleteEventById('${ev.id}')" class="px-2 py-1 rounded bg-rose-500/15 text-rose-500 text-xs font-bold">Delete</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            ` : ''}
+
+            ${APP_STATE.adminTab === 'users' ? `
+              <h3 class="font-display font-bold text-lg mb-4">Foydalanuvchilar va Tashkilotchilar</h3>
+              <div class="space-y-2.5">
+                ${STORE.users.map(u => `
+                  <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-900 flex justify-between text-xs">
+                    <div><strong>${u.name}</strong> • ${u.email} • <span class="uppercase font-bold text-purple-accent">${u.role}</span></div>
+                    <span class="text-slate-400">${u.city}</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${APP_STATE.adminTab === 'orders' ? `
+              <h3 class="font-display font-bold text-lg mb-4">Barcha Buyurtmalar</h3>
+              <div class="space-y-2.5">
+                ${STORE.orders.map(o => `
+                  <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-900 flex justify-between text-xs">
+                    <div><strong>${o.orderId}</strong> • ${o.customerName} • ${o.eventTitle}</div>
+                    <div class="font-bold text-coral-accent">${formatUZS(o.totalAmount)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${APP_STATE.adminTab === 'categories' ? `
+              <h3 class="font-display font-bold text-lg mb-4">Platforma Kategoriyalari</h3>
+              <div class="flex flex-wrap gap-2">
+                ${EVENT_CATEGORIES.map(c => `<span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-navy-900 text-xs font-bold">${CATEGORY_LABELS_UZ[c]} (${c})</span>`).join('')}
+              </div>
+            ` : ''}
+
+            ${APP_STATE.adminTab === 'settings' ? `
+              <form onsubmit="savePlatformSettings(event)" class="space-y-4 max-w-md">
+                <h3 class="font-display font-bold text-lg">Platforma Sozlamalari (Demo)</h3>
+                <div>
+                  <label class="block text-xs font-bold mb-1">Servis yig'imi foizi (%)</label>
+                  <input id="set-fee" type="number" min="0" max="25" value="${STORE.settings.serviceFeePercent}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm" />
+                </div>
+                <button type="submit" class="px-5 py-2.5 rounded-xl brand-gradient text-white text-xs font-bold">Saqlash</button>
+              </form>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function setEventStatus(id, status) {
+      const ev = STORE.events.find(e => e.id === id);
+      if (ev) {
+        ev.status = status;
+        saveStore();
+        showToast(`Tadbir holati: ${status}`, 'success');
+        renderCurrentView();
+      }
+    }
+
+    function savePlatformSettings(e) {
+      e.preventDefault();
+      STORE.settings.serviceFeePercent = Number(document.getElementById('set-fee').value || 5);
+      saveStore();
+      showToast("Platforma sozlamalari saqlandi!", 'success');
+      renderCurrentView();
+    }
+
+    // --- 6.9 ABOUT VIEW ---
+    function renderAboutView() {
+      return `
+        <div class="view-enter max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+          <div class="bg-white dark:bg-navy-800 rounded-3xl p-8 sm:p-10 border border-slate-200 dark:border-white/10 shadow-xl space-y-5">
+            <span class="px-3 py-1 rounded-full bg-purple-accent/15 text-purple-accent text-xs font-bold">TICKETON Haqida</span>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold">Find Your Moment. Live Your Experience.</h1>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              TICKETON — O'zbekistonning Toshkent, Samarqand, Buxoro, Andijon, Farg'ona, Namangan, Nukus, Qarshi va Urganch shaharlaridagi madaniy, sport va biznes tadbirlariga tezkor elektron chipta xarid qilish platformasi.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-xs">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-900">
+                <div class="font-display font-bold text-lg text-purple-accent">Interaktiv Joylar</div>
+                <p class="text-slate-500 mt-1">VIP, Premium va Standard zonalar bo'yicha qulay joy tanlash.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-900">
+                <div class="font-display font-bold text-lg text-coral-accent">Raqamli Chiptalar</div>
+                <p class="text-slate-500 mt-1">Har bir chipta uchun noyob ID va QR-kod generatsiyasi (Demo).</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-900">
+                <div class="font-display font-bold text-lg text-emerald-500">Tashkilotchi Studiyasi</div>
+                <p class="text-slate-500 mt-1">Tadbirlarni yaratish, tahrirlash va chiptalar statistikasini kuzatish.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. MODALS, TOASTS, THEME & KEYBOARD SHORTCUTS
+    // =========================================================================
+    function openSearchModal() {
+      document.getElementById('search-modal').classList.remove('hidden');
+      setTimeout(() => {
+        const inp = document.getElementById('global-search-input');
+        inp.focus();
+        renderGlobalSearchResults(inp.value);
+      }, 40);
+    }
+
+    function closeSearchModal() {
+      document.getElementById('search-modal').classList.add('hidden');
+    }
+
+    function renderGlobalSearchResults(q) {
+      const box = document.getElementById('global-search-results');
+      const term = (q || '').trim().toLowerCase();
+      const matches = STORE.events.filter(e =>
+        e.status === 'approved' && (
+          !term ||
+          e.title.toLowerCase().includes(term) ||
+          e.city.toLowerCase().includes(term) ||
+          e.category.toLowerCase().includes(term) ||
+          e.venue.toLowerCase().includes(term)
+        )
+      ).slice(0, 8);
+
+      box.innerHTML = matches.length ? matches.map(m => `
+        <div onclick="closeSearchModal(); navigate('event-details', '${m.id}')" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-navy-900 cursor-pointer flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src="${m.image}" onerror="handleImgError(this)" alt="${m.title}" class="w-12 h-12 rounded-lg object-cover" />
+            <div>
+              <div class="font-bold text-sm">${m.title}</div>
+              <div class="text-xs text-slate-400">${m.city} • ${formatDateUz(m.date)}</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-purple-accent shrink-0">${formatUZS(getMinPrice(m))}</span>
+        </div>
+      `).join('') : '<p class="text-center text-slate-400 py-6">Mos tadbir topilmadi</p>';
+    }
+
+    function closeActionModal() {
+      document.getElementById('action-modal').classList.add('hidden');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('ticketon_dark', document.documentElement.classList.contains('dark') ? '1' : '0');
+    }
+
+    function toggleMobileDrawer() {
+      document.getElementById('mobile-drawer').classList.toggle('hidden');
+    }
+
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toast-box');
+      const el = document.createElement('div');
+      const palette = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-navy-950 text-white border border-purple-accent/50'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl text-xs font-bold view-enter ${palette[type] || palette.info}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 250);
+      }, 3000);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeSearchModal();
+        closeActionModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('ticketon_dark') === '1') {
+        document.documentElement.classList.add('dark');
+      }
+      renderCurrentView();
+    });
+  </script>
+</body>
+</html>
